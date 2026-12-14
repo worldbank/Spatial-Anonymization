@@ -2,6 +2,12 @@
 title: "How it works"
 ---
 
+![How a survey point is displaced. You set the radius policy, either fixed distances by
+urban/rural class or a population-adaptive radius (step 1). The package then moves the point a
+random distance and direction within that radius (step 2), and keeps it only if it stays in the
+same admin unit and, if enabled, off water, drawing again otherwise
+(step 3).](assets/displacement-steps.svg){fig-alt="Three-panel diagram: set the radius, displace the point within it, and check it stays in the same admin unit and off water, redrawing if not." width="100%"}
+
 The package moves each survey point to a new, randomly chosen location nearby, so that the
 published coordinates still say *roughly* where a cluster or household is (good enough to link
 to rainfall, distance to roads or night lights) but not *exactly* where. The approach follows the
