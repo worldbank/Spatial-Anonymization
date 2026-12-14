@@ -1,15 +1,26 @@
 # spatial-anonymization
 
+The `spatial-anonymization` package is a Python package developed by the
+Geospatial Operations Support Team (GOST) within the Development Data Group at the World Bank. It
+anonymizes geographic coordinates, such as GPS locations collected in household surveys, so that
+they can be released publicly. Each location is moved a random distance, kept within a set maximum
+and inside its original administrative area. Researchers and analysts can use the anonymized
+coordinates to generate geospatial variables, such as distance to markets, rainfall or flood risk,
+and link them to the survey microdata. This adds valuable geographic context to the analysis without
+revealing where respondents live.
+
+The anonymization techniques build on the [DHS geographic displacement
+procedure](https://www.dhsprogram.com/pubs/pdf/SAR7/SAR7.pdf) and the [UNSD guidelines on spatial
+anonymization](https://unstats.un.org/unsd/statcom/52nd-session/documents/BG-3l-Spatial_Anonymization-E.pdf),
+and extend them. The package adds options such as displacement radii set by local population density
+and a choice of which administrative boundaries points must stay within. It also records diagnostics
+for every run, and new techniques continue to be developed and tested ([how the methods compare with
+DHS](https://worldbank.github.io/Spatial-Anonymization/methodology/#differences-from-the-dhs-procedure)).
+One function call displaces every point and saves a public file without the true coordinates, plus a
+record of the settings and checks used. It is free and open source, and needs no ArcGIS or other
+paid software.
+
 📖 **Documentation:** [worldbank.github.io/Spatial-Anonymization](https://worldbank.github.io/Spatial-Anonymization)
-
-**spatial-anonymization** is a Python package from the World Bank's Development Data Group
-(DECAT) for displacing survey GPS coordinates before release. Given confidential household or
-cluster coordinates, it produces anonymized coordinates that can be published and linked to
-geographic data, with a much lower risk of re-identifying respondents.
-
-It follows the [DHS geographic displacement procedure](https://www.dhsprogram.com/pubs/pdf/SAR7/SAR7.pdf)
-and the [UNSD guidance on spatial anonymization](https://unstats.un.org/unsd/statcom/52nd-session/documents/BG-3l-Spatial_Anonymization-E.pdf).
-It is free and open source, and needs no ArcGIS or other paid software.
 
 **Status: v0.1.0 alpha.** The DHS method is in production use (Malawi IHS6). The
 population-threshold option is experimental. Donut masking and population-adaptive presets are
