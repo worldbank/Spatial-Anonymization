@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
+<title id="t">How a survey point is displaced, in three steps</title>
+<desc id="d">Step 1: the user sets the radius policy, either fixed distances by urban or rural class (for example the DHS preset, 2 km urban and 5 km rural with some rural points up to 10 km) or a population-adaptive radius that grows until a minimum number of people is covered. Step 2: the package moves the point at a random bearing and a random distance, uniform by area within the radius. Step 3: the package keeps the new point only if it stays in the same administrative unit and, if enabled, off water; otherwise it draws again, up to a maximum number of attempts.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1D2422"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5B6662"/></marker></defs>
+<rect x="10" y="10" width="370" height="630" rx="16" fill="#EAF2F0"/>
+<circle cx="46" cy="50" r="17" fill="#1F6F66"/>
+<text x="46" y="56" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">1</text>
+<text x="74" y="57" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#1D2422">Set the radius</text>
+<rect x="74" y="70" width="173.20000000000002" height="22" rx="11" fill="#1D2422"/>
+<text x="160.60000000000002" y="85" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">You choose the policy</text>
+<text x="32" y="125" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1D2422">A. Fixed distance by class</text>
+<circle cx="85" cy="210" r="22" fill="#fff" stroke="#1F6F66" stroke-width="2"/>
+<circle cx="85" cy="210" r="6" fill="#B8711F" stroke="#fff" stroke-width="2"/>
+<text x="85" y="250" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6662">urban 2 km</text>
+<circle cx="245" cy="210" r="72" fill="none" stroke="#1F6F66" stroke-width="1.5" stroke-dasharray="5 5"/>
+<circle cx="245" cy="210" r="44" fill="#fff" stroke="#1F6F66" stroke-width="2"/>
+<circle cx="245" cy="210" r="6" fill="#B8711F" stroke="#fff" stroke-width="2"/>
+<text x="245" y="270" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6662">rural 5 km</text>
+<text x="329" y="152" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6662">some rural</text>
+<text x="329" y="166" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6662">up to 10 km</text>
+<text x="32" y="308" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6662" font-style="italic">e.g. DHS preset; every distance can be changed</text>
+<line x1="30" y1="325" x2="360" y2="325" stroke="#C9DAD6" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="32" y="350" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#1D2422">B. Population-adaptive</text>
+<rect x="206" y="337" width="86" height="18" rx="9" fill="#F3E3CF"/>
+<text x="249" y="350" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#B8711F">experimental</text>
+<circle cx="100" cy="415" r="18" fill="none" stroke="#1F6F66" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="100" cy="415" r="34" fill="none" stroke="#1F6F66" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="100" cy="415" r="50" fill="none" stroke="#1F6F66" stroke-width="2" stroke-dasharray=""/>
+<circle cx="91.5" cy="431.9" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="91.1" cy="402.5" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="71.9" cy="408.6" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="133.0" cy="427.6" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="131.1" cy="422.5" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="114.6" cy="421.9" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="55.5" cy="437.9" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="115.9" cy="430.6" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="61.3" cy="375.1" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="73.2" cy="400.9" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="114.0" cy="412.9" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="116.0" cy="395.3" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="110.7" cy="428.7" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="82.2" cy="461.2" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="116.3" cy="450.1" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="81.3" cy="392.7" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="85.8" cy="410.6" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="120.0" cy="422.9" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="86.6" cy="386.3" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="84.7" cy="450.8" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="75.3" cy="422.5" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="112.2" cy="372.6" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="101.4" cy="453.4" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="48.4" cy="406.8" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="96.7" cy="390.0" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="117.3" cy="412.8" r="2.4" fill="#5B6662" opacity="0.55"/>
+<circle cx="100" cy="415" r="6" fill="#B8711F" stroke="#fff" stroke-width="2"/>
+<text x="168" y="405" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#1D2422">Radius grows in steps</text>
+<text x="168" y="424" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#1D2422">until enough people</text>
+<text x="168" y="443" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#1D2422">live inside it</text>
+<line x1="30" y1="480" x2="360" y2="480" stroke="#C9DAD6" stroke-width="1.5"/>
+<text x="32" y="506" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1F6F66">Package does</text>
+<text x="32" y="526" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Assigns each point its radius</text>
+<text x="32" y="559" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1D2422">You decide</text>
+<text x="32" y="579" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Option A or B</text>
+<text x="32" y="598" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Distances, or minimum population</text>
+<rect x="405" y="10" width="370" height="630" rx="16" fill="#EAF2F0"/>
+<circle cx="441" cy="50" r="17" fill="#1F6F66"/>
+<text x="441" y="56" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">2</text>
+<text x="469" y="57" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#1D2422">Displace the point</text>
+<rect x="469" y="70" width="72.4" height="22" rx="11" fill="#1F6F66"/>
+<text x="505.2" y="85" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Package</text>
+<circle cx="590.0" cy="275" r="125" fill="#fff" stroke="#1F6F66" stroke-width="2"/>
+<circle cx="499.1" cy="326.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="638.5" cy="343.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="685.1" cy="298.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="598.3" cy="184.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="637.7" cy="227.6" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="558.8" cy="187.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="518.9" cy="236.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="652.5" cy="176.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="493.5" cy="290.8" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="683.3" cy="312.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="518.0" cy="179.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="618.0" cy="217.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="516.1" cy="339.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="670.7" cy="286.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="610.2" cy="310.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="688.0" cy="313.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="631.1" cy="318.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="503.3" cy="345.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="660.3" cy="314.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="482.6" cy="240.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="637.0" cy="173.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="576.3" cy="351.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="518.7" cy="362.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="635.0" cy="262.8" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="615.8" cy="326.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="598.7" cy="358.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="537.9" cy="242.3" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="667.6" cy="277.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="528.5" cy="341.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="685.4" cy="246.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="496.1" cy="265.8" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="577.5" cy="250.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="675.6" cy="212.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="665.6" cy="199.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="530.9" cy="322.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="666.1" cy="332.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="618.8" cy="286.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="602.4" cy="321.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="575.2" cy="298.2" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="636.7" cy="275.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="648.1" cy="318.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="700.8" cy="292.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="555.1" cy="244.6" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="589.0" cy="345.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="562.4" cy="306.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="659.6" cy="177.8" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="508.4" cy="292.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="622.9" cy="294.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="556.1" cy="326.6" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="612.9" cy="232.6" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="705.8" cy="291.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="544.8" cy="266.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="571.0" cy="269.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="473.1" cy="254.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="655.4" cy="199.2" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="584.9" cy="347.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="642.5" cy="366.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="486.3" cy="253.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="562.8" cy="324.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="634.9" cy="164.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="654.8" cy="188.9" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="633.0" cy="181.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="602.6" cy="360.4" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="577.4" cy="291.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="652.5" cy="286.1" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="584.2" cy="374.7" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="667.3" cy="253.3" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="700.1" cy="229.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="659.6" cy="254.8" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="600.5" cy="331.2" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="607.8" cy="326.2" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="509.0" cy="195.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="634.7" cy="205.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="528.6" cy="187.0" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<circle cx="674.0" cy="324.5" r="2.6" fill="#1F6F66" opacity="0.22"/>
+<line x1="590.0" y1="275" x2="715.0" y2="275" stroke="#5B6662" stroke-width="1" stroke-dasharray="3 4"/>
+<path d="M 624.0 275 A 34 34 0 0 0 617.9 255.5" fill="none" stroke="#5B6662" stroke-width="1.5"/>
+<line x1="590.0" y1="275" x2="656.4" y2="228.5" stroke="#1D2422" stroke-width="2" marker-end="url(#ar)"/>
+<text x="642.0" y="293" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6662">random bearing</text>
+<text x="584.0" y="231" text-anchor="end" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6662">random distance</text>
+<circle cx="590.0" cy="275" r="7" fill="#B8711F" stroke="#fff" stroke-width="2"/>
+<circle cx="663.7236839860093" cy="223.37812072840586" r="8" fill="#1F6F66" stroke="#fff" stroke-width="2"/>
+<line x1="425" y1="480" x2="755" y2="480" stroke="#C9DAD6" stroke-width="1.5"/>
+<text x="427" y="506" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1F6F66">Package does</text>
+<text x="427" y="526" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Random direction and distance,</text>
+<text x="427" y="545" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">every spot in the circle equally likely</text>
+<text x="427" y="578" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1D2422">You decide</text>
+<text x="427" y="598" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Optional minimum distance (donut)</text>
+<rect x="800" y="10" width="370" height="630" rx="16" fill="#EAF2F0"/>
+<circle cx="836" cy="50" r="17" fill="#1F6F66"/>
+<text x="836" y="56" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#fff">3</text>
+<text x="864" y="57" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="700" fill="#1D2422">Check and retry</text>
+<rect x="864" y="70" width="72.4" height="22" rx="11" fill="#1F6F66"/>
+<text x="900.2" y="85" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#fff">Package</text>
+<polygon points="830,145 1050,125 1070,225 1035,340 920,385 840,340" fill="#fff" stroke="#1D2422" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="860" y="168" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1D2422">Same admin unit</text>
+<ellipse cx="890" cy="320" rx="38" ry="24" fill="#BFD9E8" stroke="#7FAFCB" stroke-width="1.5"/>
+<text x="872" y="325" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="400" fill="#3C6E8C">water</text>
+<circle cx="950" cy="280" r="125" fill="none" stroke="#1F6F66" stroke-width="1.6" opacity="0.7"/>
+<circle cx="950" cy="280" r="7" fill="#B8711F" stroke="#fff" stroke-width="2"/>
+<line x1="958" y1="282" x2="1088" y2="293" stroke="#5B6662" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arg)"/>
+<circle cx="1100" cy="295" r="9" fill="#fff" stroke="#5B6662" stroke-width="2"/>
+<path d="M 1095 290 L 1105 300 M 1105 290 L 1095 300" stroke="#A03A2B" stroke-width="2.4"/>
+<text x="1102" y="323" text-anchor="middle" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#A03A2B">outside: redraw</text>
+<line x1="942" y1="283" x2="920" y2="313" stroke="#5B6662" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arg)"/>
+<path d="M 903 311 L 913 321 M 913 311 L 903 321" stroke="#A03A2B" stroke-width="2.4"/>
+<line x1="956" y1="274" x2="997" y2="223" stroke="#1D2422" stroke-width="2" marker-end="url(#ar)"/>
+<circle cx="1005" cy="215" r="8" fill="#1F6F66" stroke="#fff" stroke-width="2"/>
+<text x="1019" y="203" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1F6F66">accepted</text>
+<line x1="820" y1="480" x2="1150" y2="480" stroke="#C9DAD6" stroke-width="1.5"/>
+<text x="822" y="506" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1F6F66">Package does</text>
+<text x="822" y="526" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Redraws failures; drops and logs</text>
+<text x="822" y="545" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">points that never pass</text>
+<text x="822" y="578" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1D2422">You decide</text>
+<text x="822" y="598" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">Admin level, water on or off,</text>
+<text x="822" y="617" text-anchor="start" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#1D2422">maximum attempts</text>
+<g><rect x="370.0" y="652" width="420" height="34" rx="17" fill="#EAF2F0"/><circle cx="390.0" cy="669" r="6" fill="#B8711F"/><text x="402.0" y="674" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1D2422">True location (never published)</text><circle cx="640.0" cy="669" r="6" fill="#1F6F66"/><text x="652.0" y="674" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#1D2422">Published location</text></g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNmVjZTIyZi0zNDRlLTQ1NGQtYmM3Yi0xNTFkNGJlMjdlYmIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNIfGZJNWbhb2pLPB8bJXTMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3ZDg3ZGY4My1kMWNiLTQ5ZGMtYjFmOC1mN2U1YmM2MGY4ZWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoQ7qL17HTEIuiCvQ/pK9nCwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggewyhlph6GyOHHKT84dOJVfqrbzW0pWH7+VAEU3Ub9L6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEGBhWERdaua2DIhvUPBXvcAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJ5pnv3qDKarV+uC8saK6MDrkBxHumKklyQK+iYJkWnAZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUuoZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM2ZWNlMjJmLTM0NGUtNDU0ZC1iYzdiLTE1MWQ0YmUyN2ViYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjRiZTY3ZDhmLTFiYjktNGJlMi04N2YzLWRlOWE1NmE2ZGVlZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB7DKGWmHobI4ccpPzh04lV+qtvNbSlYfv5UARTdRv0vqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggl4JDm4Itvn0evJozdjbdQktlZj0wiT6+og/2hTOtkySiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2iXcW3h0W4OB9ZAgzggvxRm6wD67Nld2RcRXzS0u6B50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGbIAyLI5zy2D8HeUCrQ0J5TXaFFJAN+woqUPsrTjgi9DGinw5Dq/mDRNvj9zPnoDE1IOMuj8DnKHaDr6HlpOLw=</c2pa:manifest></metadata></svg>
