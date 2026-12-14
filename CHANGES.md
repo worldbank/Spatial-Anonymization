@@ -58,6 +58,14 @@
 
 ### Added
 
+- **Interactive demo notebook** (`notebooks/interactive_demo.ipynb`): interactive maps of the
+  synthetic Zomba inputs (urban/rural points over population density and satellite imagery), a
+  fixed-radius run and a population-adaptive run with before/after maps, the public file and the
+  run log. Runs in the browser through GitHub Codespaces (`.devcontainer/`) or Binder (`binder/`).
+- **Sample population raster** `zomba_worldpop_2025_100m.tif` (WorldPop 2025, public), made with
+  `scripts/make_sample_population.py`, used by the demo for the density map and the
+  population-adaptive radius.
+
 - Public-release output: every run with `output_dir` writes `output_data/anonymized_public.csv`
   and `.geojson`, without true coordinates or QA columns (`distance_km`, `attempts`,
   `max_radius_assigned`, `relaxed_admin`).

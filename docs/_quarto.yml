@@ -87,6 +87,8 @@ website:
       contents:
         - section: Examples
           contents:
+            - text: Interactive demo (run it yourself)
+              href: tutorials/interactive-demo.ipynb
             - text: Demo (synthetic survey in Zomba)
               href: demo.md
             - text: Template notebook for your survey

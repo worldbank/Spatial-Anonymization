@@ -25,14 +25,17 @@ import pandas as pd
 
 SAMPLE_POINTS = "zomba_synthetic_ea.csv"
 SAMPLE_ADMIN = "zomba_admin3.geojson"
+SAMPLE_POPULATION = "zomba_worldpop_2025_100m.tif"
 
 
 def sample_data_path(name: str = SAMPLE_ADMIN) -> Path:
     """Return the path of a sample data file installed with the package.
 
     Args:
-        name: File name, ``"zomba_synthetic_ea.csv"`` or
-            ``"zomba_admin3.geojson"``.
+        name: File name: ``"zomba_synthetic_ea.csv"``,
+            ``"zomba_admin3.geojson"`` or ``"zomba_worldpop_2025_100m.tif"``
+            (WorldPop population for the same area, used for the
+            population-adaptive radius and the density map).
 
     Returns:
         Path to the file. Use it anywhere a file path is accepted, for
