@@ -1,15 +1,19 @@
 /*-- scss:defaults --*/
 
-// Teal accent. Light: #1F6F66. Dark: #7CC4BA (set in the rules below,
-// because the same file is layered on both cosmo and darkly).
-$teal: #1F6F66;
-$teal-dark-mode: #7CC4BA;
+// World Bank Group colours.
+// Light mode: navy text and headings, WBG blue links, white navbar with the logo.
+// Dark mode:  navy navbar with the reversed logo, light blue accent (set in the
+// rules below, because the same file is layered on both cosmo and darkly).
+$wb-navy: #002244;        // WBG navy (logo wordmark)
+$wb-blue: #0071BC;        // WBG blue: links and accents on white (4.8:1 contrast)
+$wb-cyan: #009FDA;        // WBG bright blue
+$wb-blue-dark-mode: #4FC0E8;
 
-$primary: $teal;
-$navbar-bg: $teal;
-$navbar-fg: #ffffff;
-$navbar-hl: #ffffff;
-$link-color: $teal;
+$primary: $wb-blue;
+$link-color: $wb-blue;
+$navbar-bg: #ffffff;
+$navbar-fg: $wb-navy;
+$navbar-hl: $wb-blue;
 $code-color: inherit;
 
 // System fonts: no web-font requests, so the site renders offline.
@@ -20,14 +24,17 @@ $web-font-path: false;
 
 // ---- Mode-specific accent -------------------------------------------------
 body.quarto-light {
-  --sa-accent: #{$teal};
+  --sa-accent: #{$wb-blue};
+  --sa-heading: #{$wb-navy};
+
+  h1, h2, h3, h4, .title { color: var(--sa-heading); }
 }
 body.quarto-dark {
-  --sa-accent: #{$teal-dark-mode};
+  --sa-accent: #{$wb-blue-dark-mode};
 
   a:not(.nav-link):not(.navbar-brand):not(.sidebar-link):not(.btn) { color: var(--sa-accent); }
 
-  // "On this page": active item in the light teal, legible on the dark background.
+  // "On this page": active item in the light blue, legible on the dark background.
   nav[role="doc-toc"] ul > li > a.active,
   nav[role="doc-toc"] ul > li > a.active code,
   #TOC a.active {
@@ -42,11 +49,42 @@ body.quarto-dark {
   }
 }
 
-// Navbar keeps the dark teal in both modes so white text stays legible.
-.navbar { background-color: $teal !important; }
+// ---- Navbar ------------------------------------------------------------------
+// Light: white bar with the full-colour logo and a thin WBG-blue rule.
+body.quarto-light .navbar {
+  background-color: #ffffff !important;
+  border-bottom: 3px solid $wb-blue;
+  .navbar-title, .nav-link, .navbar-brand, .bi { color: $wb-navy !important; }
+  .nav-link:hover, .nav-link.active { color: $wb-blue !important; }
+}
+// Dark: navy bar with the reversed (white) logo.
+body.quarto-dark .navbar {
+  background-color: $wb-navy !important;
+  border-bottom: 3px solid $wb-blue-dark-mode;
+  .navbar-title, .nav-link, .navbar-brand, .bi { color: #ffffff !important; }
+  .nav-link:hover, .nav-link.active { color: $wb-blue-dark-mode !important; }
+  // The theme toggle and search icons are drawn in the light-mode navy: make them white.
+  .quarto-color-scheme-toggle,
+  #quarto-search .aa-DetachedSearchButtonIcon,
+  #quarto-search .aa-SubmitIcon,
+  .navbar-toggler-icon { filter: brightness(0) invert(1); }
+}
+.navbar-brand .navbar-logo,
+.navbar-logo {
+  max-height: 42px;
+  height: 42px;
+  width: auto;
+  margin-right: 0.75rem;
+}
+// Separate the site title from the logo with a thin rule.
+.navbar-brand-container .navbar-title {
+  padding-left: 0.75rem;
+  border-left: 1px solid currentColor;
+  font-weight: 600;
+}
 
-// ---- Sidebar ---------------------------------------------------------------
-// Section headings: small, uppercase, bold, letter-spaced, teal, space above.
+// ---- Sidebar -------------------------------------------------------------------
+// Section headings: small, uppercase, bold, letter-spaced, blue, space above.
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-text,
 .sidebar-navigation .sidebar-section > .sidebar-item-container .sidebar-item-text,
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container a,
@@ -70,7 +108,7 @@ body.quarto-dark {
   font-weight: 600;
 }
 
-// ---- Content ---------------------------------------------------------------
+// ---- Content -------------------------------------------------------------------
 // Tables: a little tighter.
 main table { font-size: 0.9rem; }
 
