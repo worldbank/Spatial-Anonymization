@@ -26,7 +26,13 @@ website:
   page-navigation: true
   bread-crumbs: false
   navbar:
-    background: primary
+    logo:
+      light:
+        path: assets/logo/wbg-gost-logo.png
+        alt: "World Bank Group, Geospatial Operations Support Team"
+      dark:
+        path: assets/logo/wbg-gost-logo-dark.png
+        alt: "World Bank Group, Geospatial Operations Support Team"
     left:
       - text: Home
         href: index.md
