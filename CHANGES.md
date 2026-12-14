@@ -1,5 +1,14 @@
 # Changelog
 
+## Status
+
+| Feature | Status |
+| --- | --- |
+| DHS-style displacement with admin-unit constraint | In production use (Malawi IHS6) |
+| Water constraint | Available |
+| Population-threshold radius | Experimental |
+| Donut masking, population-adaptive radius presets | Planned |
+
 ## Unreleased
 
 ### Changed (may affect existing pipelines)
