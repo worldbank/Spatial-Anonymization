@@ -1,0 +1,20 @@
+<script>
+// Move this page's "Edit this page" / "Report an issue" links from the margin into
+// the footer, next to the GitHub link, so they only appear there.
+document.addEventListener("DOMContentLoaded", function () {
+  var actions = document.querySelectorAll(".toc-actions a, .quarto-other-links a.toc-action, #quarto-margin-sidebar .toc-actions a");
+  var right = document.querySelector(".nav-footer .nav-footer-right");
+  if (!right) return;
+  var box = document.createElement("span");
+  box.className = "footer-repo-actions";
+  actions.forEach(function (a) {
+    var link = document.createElement("a");
+    link.href = a.href;
+    link.textContent = a.textContent.trim();
+    link.className = "nav-link";
+    box.appendChild(link);
+  });
+  if (box.childNodes.length) right.insertBefore(box, right.firstChild);
+  document.querySelectorAll(".toc-actions").forEach(function (el) { el.remove(); });
+});
+</script>

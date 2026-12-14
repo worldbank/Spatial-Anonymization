@@ -125,3 +125,86 @@ main table { font-size: 0.9rem; }
   border: 1px solid var(--sa-accent);
   color: var(--sa-accent);
 }
+
+// ---- Home page -------------------------------------------------------------------
+// The page title (from YAML) is the hero heading.
+body.home-page #title-block-header {
+  margin-bottom: 0.5rem;
+  h1.title {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 700;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+}
+.hero {
+  padding: 0 0 1rem;
+  p { font-size: 1.05rem; line-height: 1.6; }
+}
+.badge-alpha {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--sa-accent);
+  color: var(--sa-accent);
+  line-height: 1.4;
+}
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  p { display: contents; }            // pandoc wraps the links in a <p>
+  .btn { text-decoration: none; }
+}
+body.quarto-dark .hero-buttons {
+  .btn-primary { background-color: $wb-blue-dark-mode; border-color: $wb-blue-dark-mode; color: #0b1a26; }
+  .btn-outline-primary { color: $wb-blue-dark-mode; border-color: $wb-blue-dark-mode; }
+  .btn-outline-primary:hover { background-color: $wb-blue-dark-mode; color: #0b1a26; }
+  .btn-outline-secondary { color: #e8e8e8; border-color: #9aa5b1; }
+}
+.status-callout { margin: 0.5rem 0 1.5rem; }
+
+.feature-grid { margin: 1.5rem 0 1rem; }
+.feature-card {
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-top: 4px solid var(--sa-accent);
+  border-radius: 0.4rem;
+  padding: 1rem 1.1rem 0.75rem;
+  h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  p:last-child { margin-bottom: 0.25rem; }
+}
+.used-in-practice {
+  display: block;
+  margin: 0.5rem 0 2rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid var(--sa-accent);
+  background-color: rgba(127, 127, 127, 0.08);
+}
+
+// Phones: stack everything, full-width buttons.
+@media (max-width: 575.98px) {
+  .hero { padding-top: 0.75rem; }
+  .hero-buttons .btn { width: 100%; }
+  // The logo already names the site's owner; drop the title text so the bar fits.
+  .navbar-brand-container .navbar-title { display: none; }
+  .navbar-logo, .navbar-brand .navbar-logo { height: 34px; max-height: 34px; }
+}
+
+// ---- Footer: GitHub, edit and issue links ---------------------------------------
+.nav-footer .footer-repo-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  a { text-decoration: none; }
+}

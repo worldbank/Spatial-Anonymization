@@ -35,7 +35,7 @@ website:
         alt: "World Bank Group, Geospatial Operations Support Team"
     left:
       - text: Home
-        href: index.md
+        href: index.qmd
       - text: Getting started
         href: installation.md
       - text: User guide
@@ -45,11 +45,7 @@ website:
       - text: API reference
         href: reference/index.qmd
       - text: About
-        href: dhs-comparison.md
-    right:
-      - icon: github
-        href: https://github.com/worldbank/Spatial-Anonymization
-        aria-label: GitHub repository
+        href: about.qmd
   sidebar:
     - id: home
       title: Home
@@ -58,7 +54,7 @@ website:
         - section: Home
           contents:
             - text: Overview
-              href: index.md
+              href: index.qmd
     - id: getting-started
       title: Getting started
       style: docked
@@ -109,6 +105,8 @@ website:
       contents:
         - section: About
           contents:
+            - text: About
+              href: about.qmd
             - text: Comparison with DHS
               href: dhs-comparison.md
             - text: References
@@ -122,6 +120,7 @@ website:
     right:
       - icon: github
         href: https://github.com/worldbank/Spatial-Anonymization
+        aria-label: GitHub repository
 
 format:
   html:
@@ -136,6 +135,7 @@ format:
     link-external-newwindow: false
     anchor-sections: true
     smooth-scroll: true
+    include-after-body: assets/footer-actions.html
 
 execute:
   enabled: false   # notebooks are rendered from their saved outputs, never executed
