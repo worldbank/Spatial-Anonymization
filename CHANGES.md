@@ -58,9 +58,10 @@
 - Synthetic sample data (Zomba, Malawi) shipped with the package: `load_sample_data()`,
   `sample_data_path()`. Generator: `scripts/make_sample_data.py`.
 - `plot_before_after()`: static, offline before/after map with maximum-radius circles.
-- Documentation site moved from Jupyter Book to MkDocs (Material), with new pages on
-  installation, method, parameters, outputs and privacy, and using the package on your own survey;
-  API reference generated from docstrings; new "Usage Examples" tutorial on synthetic data.
+- Documentation site moved from Jupyter Book to Quarto, with new pages on installation, method,
+  parameters, outputs and privacy, using the package on your own survey, comparison with DHS,
+  changelog and how to cite; API reference generated from docstrings (quartodoc); new "Usage
+  Examples" quickstart on synthetic data. Old page URLs redirect to the new ones.
 - `scripts/check_notebook_outputs.py`: CI check that notebook outputs don't expose confidential
   data or local paths.
 

@@ -1,8 +1,5 @@
-# Documentation site (MkDocs + Material). Notebooks are rendered from their
-# saved outputs, so the package itself is not needed to build the site.
-mkdocs==1.6.1
-mkdocs-material==9.8.2
-mkdocs-jupyter==0.27.0
-mkdocstrings[python]==1.0.8
-mkdocstrings-python==2.0.11
-ruff==0.14.10  # formats signatures in the API reference
+# Documentation site (Quarto). Install Quarto itself from https://quarto.org.
+# Notebooks are rendered from their saved outputs (never executed), and the API
+# reference is read from the source, so the package itself is not needed.
+quartodoc==0.11.1
+griffe==2.4.1

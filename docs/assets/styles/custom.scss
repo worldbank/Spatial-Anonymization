@@ -1,0 +1,89 @@
+/*-- scss:defaults --*/
+
+// Teal accent. Light: #1F6F66. Dark: #7CC4BA (set in the rules below,
+// because the same file is layered on both cosmo and darkly).
+$teal: #1F6F66;
+$teal-dark-mode: #7CC4BA;
+
+$primary: $teal;
+$navbar-bg: $teal;
+$navbar-fg: #ffffff;
+$navbar-hl: #ffffff;
+$link-color: $teal;
+$code-color: inherit;
+
+// System fonts: no web-font requests, so the site renders offline.
+$font-family-sans-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$web-font-path: false;
+
+/*-- scss:rules --*/
+
+// ---- Mode-specific accent -------------------------------------------------
+body.quarto-light {
+  --sa-accent: #{$teal};
+}
+body.quarto-dark {
+  --sa-accent: #{$teal-dark-mode};
+
+  a:not(.nav-link):not(.navbar-brand):not(.sidebar-link):not(.btn) { color: var(--sa-accent); }
+
+  // "On this page": active item in the light teal, legible on the dark background.
+  nav[role="doc-toc"] ul > li > a.active,
+  nav[role="doc-toc"] ul > li > a.active code,
+  #TOC a.active {
+    color: var(--sa-accent) !important;
+    border-left-color: var(--sa-accent) !important;
+  }
+
+  // Inline code (including in headings) on a subtle dark background.
+  :not(pre) > code {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #e8e8e8 !important;
+  }
+}
+
+// Navbar keeps the dark teal in both modes so white text stays legible.
+.navbar { background-color: $teal !important; }
+
+// ---- Sidebar ---------------------------------------------------------------
+// Section headings: small, uppercase, bold, letter-spaced, teal, space above.
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-text,
+.sidebar-navigation .sidebar-section > .sidebar-item-container .sidebar-item-text,
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container a,
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-text.sidebar-link {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sa-accent);
+}
+.sidebar-navigation .sidebar-item-section {
+  margin-top: 1rem;
+}
+.sidebar-navigation .sidebar-item-section:first-child {
+  margin-top: 0.25rem;
+}
+// Active page link in the sidebar.
+.sidebar-navigation .sidebar-link.active,
+.sidebar-navigation .sidebar-link.active .menu-text {
+  color: var(--sa-accent);
+  font-weight: 600;
+}
+
+// ---- Content ---------------------------------------------------------------
+// Tables: a little tighter.
+main table { font-size: 0.9rem; }
+
+// Notebook images (maps) shouldn't overflow on phones.
+.cell-output-display img, main img { max-width: 100%; height: auto; }
+
+// Status badge on the home page.
+.status-tag {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border-radius: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--sa-accent);
+  color: var(--sa-accent);
+}

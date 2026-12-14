@@ -1,4 +1,6 @@
-# Outputs and privacy
+---
+title: "Outputs and privacy"
+---
 
 ## What you get back
 
@@ -15,10 +17,11 @@ not be displaced are removed (they are listed in the log).
 | `constraining_admin` | Admin level used for the constraint, e.g. `adm3`. |
 | `pop_within_<r>m` | Population around the displaced point (only with a population raster). |
 
-!!! warning "The returned DataFrame contains the true coordinates"
-    It keeps your original latitude and longitude so that you can run diagnostics. Don't
-    publish it. Publish `anonymized_public.csv`, or create a public table with
-    `to_public_release()` (see below).
+::: {.callout-warning title="The returned DataFrame contains the true coordinates"}
+It keeps your original latitude and longitude so that you can run diagnostics. Don't
+publish it. Publish `anonymized_public.csv`, or create a public table with
+`to_public_release()` (see below).
+:::
 
 ## Files written to `output_dir`
 

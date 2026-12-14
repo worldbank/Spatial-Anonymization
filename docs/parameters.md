@@ -1,9 +1,11 @@
-# Parameters
+---
+title: "Parameters"
+---
 
 Everything goes through one function, `anonymize_survey_coordinates`. Most parameters are
 optional: if you leave one out (or pass `None`), it takes the value from the preset, which is the
 DHS preset unless you choose otherwise. The full signature is in the
-[API reference](api.md#spatial_anonymization.api.anonymize_survey_coordinates).
+[API reference](reference/api.anonymize_survey_coordinates.qmd).
 
 ## Your data
 

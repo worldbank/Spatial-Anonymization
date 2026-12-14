@@ -1,4 +1,6 @@
-# Use it on your own survey
+---
+title: "Use it on your own survey"
+---
 
 A checklist from raw GPS to a file you can release. Work on a secure machine: until step 6, your
 files contain true coordinates.
