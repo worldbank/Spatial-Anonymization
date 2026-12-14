@@ -53,6 +53,17 @@ URBAN_VALUE = "URBAN"
 RURAL_VALUE = "RURAL"
 
 
+# These tests run on confidential Malawi IHS data that exists only on the
+# maintainer's machine; elsewhere they are skipped.
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(
+        not (FILE_COORDS.exists() and FILE_ADM2.exists()),
+        reason="Confidential Malawi test data not available on this machine.",
+    ),
+]
+
+
 # ======================================================================================
 # HELPERS
 # ======================================================================================

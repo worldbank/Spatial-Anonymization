@@ -37,6 +37,7 @@ from spatial_anonymization.geoprocessing.population import (
     RasterPopulationProvider,
 )
 from spatial_anonymization.geoprocessing.constraints import passes_constraints
+from spatial_anonymization.core.release import to_public_release
 
 
 
@@ -326,6 +327,8 @@ class SurveyAnonymizer:
         rural_value: Optional[str] = "rural",
         out_lon_col: str = "lon_anon",
         out_lat_col: str = "lat_anon",
+        save_true_coordinates: bool = True,
+        public_drop_cols: Optional[list] = None,
     ) -> pd.DataFrame:
         """
         Anonymize coordinates in a DataFrame.
@@ -343,9 +346,16 @@ class SurveyAnonymizer:
             rural_value: Value in urban_col representing rural areas.
             out_lon_col: Output anonymized longitude column.
             out_lat_col: Output anonymized latitude column.
+            save_true_coordinates: If True (default), also write the internal
+                QA files ``anonymized.csv``/``.geojson`` and the coordinates
+                of failed points, which contain true coordinates. If False,
+                no file written by this run contains true coordinates.
+            public_drop_cols: Extra columns to leave out of the public-release
+                files (e.g. village names).
 
         Returns:
-            DataFrame with anonymized coordinates added.
+            DataFrame with anonymized coordinates added. It still contains
+            the true coordinates, for diagnostics; do not publish it.
         """
 
         df = df.copy()
@@ -453,9 +463,9 @@ class SurveyAnonymizer:
 
         # Report urban/rural breakdown and effective distances
         if urban_col:
-            n_urban = sum(1 for *_, iu, _ in points if iu is True)
-            n_rural = sum(1 for *_, iu, _ in points if iu is False)
-            n_unknown = sum(1 for *_, iu, _ in points if iu is None)
+            n_urban = sum(1 for p in points if p[2] is True)
+            n_rural = sum(1 for p in points if p[2] is False)
+            n_unknown = sum(1 for p in points if p[2] is None)
             print(
                 f"[Anonymizer] Urban/rural split: {n_urban} urban, {n_rural} rural"
                 + (f", {n_unknown} unknown" if n_unknown else "")
@@ -496,7 +506,9 @@ class SurveyAnonymizer:
                         print(f"[Anonymizer] Processed {processed}/{n_total} points")
         else:
             if n_total >= _PARALLEL_THRESHOLD:
-                print("[Anonymizer] Sequential mode (population_adaptive not parallelised)")
+                reason = ("population_adaptive is not parallelised"
+                          if self.config.method == "population_adaptive" else "n_workers=1")
+                print(f"[Anonymizer] Sequential mode ({reason})")
             results = []
             # Cache RasterPopulationProvider for all points if needed
             if self.config.method == "population_adaptive" or (
@@ -573,23 +585,31 @@ class SurveyAnonymizer:
         # Save failed displacement points to intermediate_data
         if failed > 0:
             failed_mask = df[out_lon_col].isna()
-            failed_df = df.loc[failed_mask, [lon_col, lat_col]].copy()
             if hasattr(self.inputs, "intermediate_dir") and self.inputs.intermediate_dir is not None:
                 from pathlib import Path as _Path
                 csv_path = _Path(self.inputs.intermediate_dir) / "failed_displacement.csv"
-                failed_df.to_csv(csv_path, index=True)
+                if save_true_coordinates:
+                    failed_df = df.loc[failed_mask, [lon_col, lat_col]].copy()
+                    failed_df.to_csv(csv_path, index=True)
 
-                failed_gdf = gpd.GeoDataFrame(
-                    failed_df,
-                    geometry=gpd.points_from_xy(failed_df[lon_col], failed_df[lat_col]),
-                    crs="EPSG:4326",
-                )
-                geojson_path = _Path(self.inputs.intermediate_dir) / "failed_displacement.geojson"
-                failed_gdf.to_file(geojson_path, driver="GeoJSON")
+                    failed_gdf = gpd.GeoDataFrame(
+                        failed_df,
+                        geometry=gpd.points_from_xy(failed_df[lon_col], failed_df[lat_col]),
+                        crs="EPSG:4326",
+                    )
+                    geojson_path = _Path(self.inputs.intermediate_dir) / "failed_displacement.geojson"
+                    failed_gdf.to_file(geojson_path, driver="GeoJSON")
+                    saved_to = f"{csv_path} and {geojson_path}"
+                else:
+                    # Keep the rows (so they can be traced by ID) but not their location.
+                    keep = [c for c in df.columns
+                            if c not in {lon_col, lat_col, out_lon_col, out_lat_col, "geometry"}]
+                    df.loc[failed_mask, keep].to_csv(csv_path, index=True)
+                    saved_to = f"{csv_path} (without coordinates)"
 
                 self.inputs.log(
                     f"DISPLACEMENT | {failed} of {n_total} points failed displacement "
-                    f"| Saved to {csv_path} and {geojson_path}"
+                    f"| Saved to {saved_to}"
                 )
             else:
                 self.inputs.log(
@@ -602,25 +622,51 @@ class SurveyAnonymizer:
         # Save anonymized output to output_data
         if hasattr(self.inputs, "output_data_dir") and self.inputs.output_data_dir is not None:
             from pathlib import Path as _Path
-            csv_out = _Path(self.inputs.output_data_dir) / "anonymized.csv"
-            df.to_csv(csv_out, index=False)
+            out_dir = _Path(self.inputs.output_data_dir)
 
-            # Build GeoDataFrame from successfully displaced points
-            success_mask = df[out_lon_col].notna()
-            out_gdf = gpd.GeoDataFrame(
-                df.loc[success_mask].copy(),
-                geometry=gpd.points_from_xy(
-                    df.loc[success_mask, out_lon_col],
-                    df.loc[success_mask, out_lat_col],
-                ),
+            # Public-release files: displaced coordinates only, safe to share.
+            public = to_public_release(
+                df,
+                lon_col=lon_col,
+                lat_col=lat_col,
+                anon_lon_col=out_lon_col,
+                anon_lat_col=out_lat_col,
+                drop_cols=public_drop_cols,
+            )
+            public_csv = out_dir / "anonymized_public.csv"
+            public.to_csv(public_csv, index=False)
+            public_gdf = gpd.GeoDataFrame(
+                public,
+                geometry=gpd.points_from_xy(public[out_lon_col], public[out_lat_col]),
                 crs="EPSG:4326",
             )
-            geojson_out = _Path(self.inputs.output_data_dir) / "anonymized.geojson"
-            out_gdf.to_file(geojson_out, driver="GeoJSON")
-
+            public_geojson = out_dir / "anonymized_public.geojson"
+            public_gdf.to_file(public_geojson, driver="GeoJSON")
             self.inputs.log(
-                f"OUTPUT | Saved anonymized data to {csv_out} and {geojson_out}"
+                f"OUTPUT | Public release (no true coordinates): {public_csv} and {public_geojson}"
             )
+
+            if save_true_coordinates:
+                # Internal QA files: contain the TRUE coordinates. Never publish.
+                csv_out = out_dir / "anonymized.csv"
+                df.to_csv(csv_out, index=False)
+
+                success_mask = df[out_lon_col].notna()
+                out_gdf = gpd.GeoDataFrame(
+                    df.loc[success_mask].drop(columns=["geometry"], errors="ignore"),
+                    geometry=gpd.points_from_xy(
+                        df.loc[success_mask, out_lon_col],
+                        df.loc[success_mask, out_lat_col],
+                    ),
+                    crs="EPSG:4326",
+                )
+                geojson_out = out_dir / "anonymized.geojson"
+                out_gdf.to_file(geojson_out, driver="GeoJSON")
+
+                self.inputs.log(
+                    f"OUTPUT | Internal QA files WITH TRUE COORDINATES (do not publish): "
+                    f"{csv_out} and {geojson_out}"
+                )
 
         return df
 

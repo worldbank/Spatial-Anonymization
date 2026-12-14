@@ -18,6 +18,7 @@ import pandas as pd
 from spatial_anonymization.core.anonymizer import SurveyAnonymizer
 from spatial_anonymization.config.params import AnonymizationParams
 from spatial_anonymization.config.presets import get_preset
+from spatial_anonymization.core.release import to_public_release  # noqa: F401  (re-exported)
 from spatial_anonymization.data.inputs_manager import InputsManager
 
 
@@ -31,7 +32,7 @@ def _print_config(
 ) -> None:
     """Print a prettified, annotated summary of the active anonymization config."""
 
-    W = 72  # box inner width
+    W = 84  # box inner width (fits the longest parameter description)
 
     def _row(param: str, value, description: str) -> str:
         val_str = str(value)
@@ -179,11 +180,14 @@ def anonymize_survey_coordinates(
     out_lat_col: str = "lat_anon",
     output_dir: Optional[str] = None,
     extract_displaced_population: Optional[bool] = None,
+    save_true_coordinates: bool = True,
+    public_drop_cols: Optional[list] = None,
 ) -> pd.DataFrame:
     """
     Anonymize survey GPS coordinates.
 
     This function supports two usage modes:
+
     1. Provide a pre-configured AnonymizationParams object via `config`
     2. Specify anonymization parameters individually (method, max_distance, etc.)
 
@@ -217,8 +221,10 @@ def anonymize_survey_coordinates(
         rural_value (str):
             Value in urban_rural_col representing rural areas. Default: "rural".
         method (str, optional):
-            Anonymization method: "dhs", "donut", or "population_adaptive".
-            Selects the preset to use as base config. Default: None (uses "dhs").
+            Name of the preset to start from. In v0.1.0 only "dhs" has a
+            preset (the default). Donut and population-adaptive settings are
+            experimental and must be passed through ``config`` as an
+            ``AnonymizationParams`` object.
         max_distance (float, optional):
             Fallback maximum displacement distance in meters.
             If None, inherits from preset. DHS default: 5000.
@@ -235,8 +241,9 @@ def anonymize_survey_coordinates(
             Larger maximum distance for rural subset (DHS-style).
             If None, inherits from preset. DHS default: 10000.
         rural_extra_proportion (float, optional):
-            Proportion of rural points receiving extra displacement.
-            If None, inherits from preset. DHS default: 0.01.
+            Proportion of rural points receiving extra displacement
+            (up to rural_extra_max_distance). If None, inherits from the
+            preset; see ``spatial_anonymization.config.presets.DHS``.
         admin_level (int, optional):
             Administrative level (0=country, 1=region, 2=district, etc.).
             If None, inherits from preset. DHS default: 2.
@@ -257,9 +264,12 @@ def anonymize_survey_coordinates(
         utm_epsg (int, optional):
             UTM EPSG code for distance calculations. If None, inferred from admin boundaries.
         max_attempts (int):
-            Maximum retry attempts per point. Default: 50.
+            Maximum retry attempts per point. Default: 100.
         random_seed (int, optional):
-            Random seed for reproducibility.
+            Random seed for reproducibility. Only reproducible with
+            ``n_workers=1``; worker processes draw their own random numbers.
+            Keep the seed private: anyone with the seed and the method can
+            regenerate the displacement.
         n_workers (int, optional):
             Number of parallel worker processes. None = all CPU cores.
             Set to 1 to force sequential execution.
@@ -270,10 +280,26 @@ def anonymize_survey_coordinates(
         output_dir (str, optional):
             Root output directory.  Creates an ``anonymization_outputs/``
             sub-tree with ``processing_logs/``, ``intermediate_data/``,
-            and ``output_data/`` folders.
+            and ``output_data/`` folders. ``output_data/anonymized_public.csv``
+            and ``.geojson`` are the files to publish: they contain no true
+            coordinates.
+        extract_displaced_population (bool, optional):
+            If a population raster is available, add the population within
+            ``displaced_pop_radius_m`` of each displaced point.
+        save_true_coordinates (bool):
+            If True (default), also write internal QA files that contain the
+            TRUE coordinates: ``output_data/anonymized.csv``/``.geojson`` and
+            the dropped/failed point files in ``intermediate_data/``. Set to
+            False so that no file written by the run contains true coordinates.
+        public_drop_cols (list, optional):
+            Extra columns to leave out of the public-release files, for
+            example village names or anything else that reveals location.
 
     Returns:
-        DataFrame: Input data with added anonymized coordinate columns.
+        DataFrame: Input data with added anonymized coordinate columns. It
+        still contains the true coordinates (needed for diagnostics), so do
+        not publish it; publish ``anonymized_public.csv`` or the result of
+        ``to_public_release()``.
 
     Examples:
         Using individual parameters (admin boundaries auto-downloaded):
@@ -306,12 +332,13 @@ def anonymize_survey_coordinates(
         ...     rural_max_distance=5000
         ... )
 
-        Loading config from file:
-        >>> config = AnonymizationParams.from_yaml("my_config.yaml")
+        Write nothing to disk that contains true coordinates:
         >>> df_anon = anonymize_survey_coordinates(
         ...     df=survey_data,
-        ...     country_iso3="TZA",
-        ...     config=config
+        ...     country_iso3="MWI",
+        ...     admin_boundaries="path/to/districts.shp",
+        ...     output_dir="outputs",
+        ...     save_true_coordinates=False,
         ... )
     """
     # Create or use provided config
@@ -402,6 +429,7 @@ def anonymize_survey_coordinates(
         auto_download=auto_download,
         download_dir=download_dir,
         output_dir=output_dir,
+        save_true_coordinates=save_true_coordinates,
     )
 
     print(
@@ -465,6 +493,8 @@ def anonymize_survey_coordinates(
         rural_value=rural_value,
         out_lon_col=out_lon_col,
         out_lat_col=out_lat_col,
+        save_true_coordinates=save_true_coordinates,
+        public_drop_cols=public_drop_cols,
     )
 
     # Write run summary

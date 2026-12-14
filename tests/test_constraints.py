@@ -9,14 +9,17 @@ No real-world data or files are required.
 """
 
 import geopandas as gpd
+import pytest
 from shapely.geometry import Point, Polygon, LineString
 
-from spatial_anonymization.constraints import (
+from spatial_anonymization.geoprocessing.constraints import (
     is_within_admin,
     is_in_water,
-    is_on_road,
     passes_constraints,
 )
+
+ROADS_REMOVED = pytest.mark.skip(reason="Road constraint is not part of v0.1.0 (removed from the package).")
+is_on_road = None  # kept so the skipped road tests still import
 
 
 # =====================================================================
@@ -96,6 +99,7 @@ def test_is_in_water_true_for_water_point():
 # ROAD CONSTRAINT TESTS
 # =====================================================================
 
+@ROADS_REMOVED
 def test_is_on_road_false_when_far():
     """
     Verify that a point far from a road is not flagged as on-road.
@@ -106,6 +110,7 @@ def test_is_on_road_false_when_far():
     assert is_on_road(point, roads, buffer_m=0.5) is False
 
 
+@ROADS_REMOVED
 def test_is_on_road_true_when_on_line():
     """
     Verify that a point lying directly on a road geometry is detected.
@@ -126,16 +131,12 @@ def test_passes_constraints_all_clear():
     """
     admin = make_admin_gdf()
     water = make_water_gdf()
-    roads = make_roads_gdf()
-
     point = Point(1, 1)
 
     assert passes_constraints(
         point,
         admin_geom=admin,
         water_gdf=water,
-        roads_gdf=roads,
-        allow_roads=True,
     ) is True
 
 
@@ -155,6 +156,7 @@ def test_passes_constraints_fails_water():
     ) is False
 
 
+@ROADS_REMOVED
 def test_passes_constraints_fails_road_when_disallowed():
     """
     Verify that a point on a road fails when roads are disallowed.

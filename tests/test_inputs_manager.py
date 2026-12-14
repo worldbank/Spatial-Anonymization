@@ -9,7 +9,9 @@ import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import Polygon, LineString
 
-from spatial_anonymization.inputs_manager import InputsManager
+from spatial_anonymization.data.inputs_manager import InputsManager
+
+ROADS_REMOVED = pytest.mark.skip(reason="Road constraint is not part of v0.1.0 (removed from the package).")
 
 
 # ==========================================================
@@ -118,6 +120,7 @@ def test_user_provided_admin_gdf_loaded(admin_gdf_wgs84):
     assert im.get_admin_gdf().crs.to_epsg() == 4326
 
 
+@ROADS_REMOVED
 def test_user_provided_water_and_roads(admin_gdf_wgs84, water_gdf, roads_gdf):
     im = InputsManager(
         admin_gdf=admin_gdf_wgs84,
@@ -187,6 +190,7 @@ def test_water_reprojection_to_match_admin(admin_gdf_wgs84):
     assert im.water_gdf.crs.to_epsg() == 4326
 
 
+@ROADS_REMOVED
 def test_roads_reprojection_to_match_admin(admin_gdf_wgs84):
     """Test that roads_gdf in different CRS is reprojected to match admin."""
     # Create roads in a different CRS
