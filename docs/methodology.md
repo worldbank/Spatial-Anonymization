@@ -1,4 +1,6 @@
-# How it works
+---
+title: "How it works"
+---
 
 The package moves each survey point to a new, randomly chosen location nearby, so that the
 published coordinates still say *roughly* where a cluster or household is (good enough to link
@@ -80,36 +82,16 @@ output and listed in the run log. With `relax_admin_constraint_on_failure=True`,
 instead retries once more without the admin-unit constraint and flags the point with
 `relaxed_admin=True`.
 
-!!! note "Design principle"
-    Population decides the *size* of the uncertainty region (step 1). Constraints only decide
-    whether a candidate is *valid* (step 3); they never change the radius. Keeping the two apart
-    avoids endless retry loops, keeps the run time predictable and makes each step testable on
-    its own.
+::: {.callout-note title="Design principle"}
+Population decides the *size* of the uncertainty region (step 1). Constraints only decide
+whether a candidate is *valid* (step 3); they never change the radius. Keeping the two apart
+avoids endless retry loops, keeps the run time predictable and makes each step testable on
+its own.
+:::
 
 ## Differences from the DHS procedure
 
-The package follows the DHS procedure (Burgert et al. 2013, DHS Spatial Analysis Reports 7) in
-structure. It departs from it in two places **on purpose**, both to give respondents more
-protection:
-
-| | DHS (SAR7) | This package (v0.1.0) | Why |
-| --- | --- | --- | --- |
-| Rural points allowed up to 10 km | 1% ("every 100th" rural cluster) | **10%** (`rural_extra_proportion=0.1`) | With 1%, almost every rural point is known to be within 5 km. A larger share makes that assumption much weaker. |
-| How the distance is drawn | Uniform between 0 and the radius ("random direction, random distance") | **Uniform over the area of the circle** (`radius × √u`) | DHS's draw piles points up near the true location: half of them move less than half the radius. Spreading points evenly over the circle means no part of it is more likely than another. |
-| Admin check | Second-level admin unit | Any level you choose (`admin_level`) | Lets you match the admin codes published with your survey. |
-
-What this means in practice: points move further on average than under DHS (urban about 1.3 km
-instead of 1.0 km; rural about 3.5 km instead of 2.5 km at 5 km), so analyses that link
-covariates to the published points get a little noisier.
-
-To match DHS on the rural share, pass `rural_extra_proportion=0.01`:
-
-```python
-df_anon = anonymize_survey_coordinates(..., method="dhs", rural_extra_proportion=0.01)
-```
-
-The distance draw is not configurable in v0.1.0. `params.yaml` records the share used in each
-run, and `diagnostics.displacement_statistics` checks the result against that share.
+This section has moved to [Comparison with DHS](dhs-comparison.md).
 
 ## What displacement does and doesn't protect
 

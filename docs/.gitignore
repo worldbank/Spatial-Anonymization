@@ -1,0 +1,9 @@
+/.quarto/
+**/*.quarto_ipynb
+
+# Quarto build outputs and generated API reference (run: quartodoc build)
+/_site/
+/reference/
+/objects.json
+/demo.md
+/changelog.md

@@ -14,6 +14,10 @@ In every notebook, outputs must not contain local user paths.
 
 Run before building the docs:
     python scripts/check_notebook_outputs.py
+
+After rendering, also check every built page (HTML and the search index) for
+local user paths:
+    python scripts/check_notebook_outputs.py --site docs/_site
 """
 
 from __future__ import annotations
@@ -55,8 +59,30 @@ def check(path: Path) -> list[str]:
     return problems
 
 
+def check_site(site: Path) -> list[str]:
+    """Return 'file: match' for every built page that shows a local path."""
+    problems = []
+    for page in sorted(site.rglob("*")):
+        if page.suffix not in {".html", ".json"} or "site_libs" in page.parts:
+            continue
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        for match in sorted(set(m.group(0) for m in LOCAL_PATH.finditer(text))):
+            problems.append(f"{page.relative_to(site)}: contains a local path ({match!r})")
+    return problems
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
+    if len(sys.argv) == 3 and sys.argv[1] == "--site":
+        site = Path(sys.argv[2])
+        if not site.is_dir():
+            print(f"[FAIL] site folder not found: {site}")
+            return 1
+        problems = check_site(site)
+        print(f"[{'FAIL' if problems else 'ok'}] built site {site}")
+        for problem in problems:
+            print(f"    - {problem}")
+        return 1 if problems else 0
     failed = False
     for path in sorted((root / "notebooks").glob("*.ipynb")):
         problems = check(path)

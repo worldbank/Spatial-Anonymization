@@ -1,0 +1,178 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: _sync_pages.py
+  post-render: _redirects.py
+  render:
+    - "*.md"
+    - "*.qmd"
+    - "reference/*.qmd"
+    - "tutorials/*.ipynb"
+    - "!requirements.txt"
+  resources:
+    - assets/demo/*.png
+
+website:
+  title: "Spatial Anonymization"
+  description: "Displace survey GPS coordinates to protect respondent privacy, following the DHS procedure and UNSD guidelines."
+  site-url: https://worldbank.github.io/Spatial-Anonymization/
+  repo-url: https://github.com/worldbank/Spatial-Anonymization
+  repo-subdir: docs
+  repo-branch: main
+  repo-actions: [edit, issue]
+  search:
+    location: navbar
+    type: overlay
+  page-navigation: true
+  bread-crumbs: false
+  navbar:
+    background: primary
+    left:
+      - text: Home
+        href: index.md
+      - text: Getting started
+        href: installation.md
+      - text: User guide
+        href: methodology.md
+      - text: Examples
+        href: demo.md
+      - text: API reference
+        href: reference/index.qmd
+      - text: About
+        href: dhs-comparison.md
+    right:
+      - icon: github
+        href: https://github.com/worldbank/Spatial-Anonymization
+        aria-label: GitHub repository
+  sidebar:
+    - id: home
+      title: Home
+      style: docked
+      contents:
+        - section: Home
+          contents:
+            - text: Overview
+              href: index.md
+    - id: getting-started
+      title: Getting started
+      style: docked
+      contents:
+        - section: Getting started
+          contents:
+            - text: Installation
+              href: installation.md
+            - text: Quickstart
+              href: tutorials/usage-examples.ipynb
+    - id: user-guide
+      title: User guide
+      style: docked
+      contents:
+        - section: User guide
+          contents:
+            - text: How it works
+              href: methodology.md
+            - text: Choosing parameters
+              href: parameters.md
+            - text: Outputs and privacy
+              href: outputs.md
+            - text: Using it with your survey
+              href: your-survey.md
+            - text: Preparing geospatial inputs
+              href: tutorials/downloading-geospatial-inputs.ipynb
+    - id: examples
+      title: Examples
+      style: docked
+      contents:
+        - section: Examples
+          contents:
+            - text: Demo (synthetic survey in Zomba)
+              href: demo.md
+            - text: Template notebook for your survey
+              href: tutorials/your-survey-template.ipynb
+    - id: api
+      title: API reference
+      style: docked
+      contents:
+        - section: API reference
+          contents:
+            - text: API reference
+              href: reference/index.qmd
+    - id: about
+      title: About
+      style: docked
+      contents:
+        - section: About
+          contents:
+            - text: Comparison with DHS
+              href: dhs-comparison.md
+            - text: References
+              href: references.md
+            - text: Changelog
+              href: changelog.md
+            - text: How to cite
+              href: cite.md
+  page-footer:
+    left: "© 2026 World Bank Development Data Group"
+    right:
+      - icon: github
+        href: https://github.com/worldbank/Spatial-Anonymization
+
+format:
+  html:
+    theme:
+      light: [cosmo, assets/styles/custom.scss]
+      dark: [darkly, assets/styles/custom.scss]
+    respect-user-color-scheme: true   # follow the OS light/dark setting; toggle in the navbar
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: scroll
+    link-external-newwindow: false
+    anchor-sections: true
+    smooth-scroll: true
+
+execute:
+  enabled: false   # notebooks are rendered from their saved outputs, never executed
+
+quartodoc:
+  package: spatial_anonymization
+  source_dir: ../src
+  dir: reference
+  title: API reference
+  parser: google
+  render_interlinks: false
+  sections:
+    - title: Main function
+      contents:
+        - api.anonymize_survey_coordinates
+    - title: Public release
+      contents:
+        - core.release.to_public_release
+        - core.release.public_release_columns
+    - title: Input checks and export
+      contents:
+        - api.validate_input_schema
+        - api.export_anonymized_data
+    - title: Sample data
+      contents:
+        - data.samples.load_sample_data
+        - data.samples.sample_data_path
+    - title: Diagnostics
+      contents:
+        - diagnostics.diagnostics.displacement_statistics
+        - diagnostics.diagnostics.admin_boundary_check
+        - diagnostics.visualization.plot_before_after
+        - diagnostics.visualization.plot_displacement_comparison
+    - title: Configuration
+      contents:
+        - name: config.params.AnonymizationParams
+          members: [max_distance_for, min_distance_for, to_yaml, to_json]
+        - name: config.params.DataSourcesConfig
+          members: []
+        - config.presets.get_preset
+        - config.presets.list_presets
+        - config.presets.print_preset
+    - title: Inputs
+      contents:
+        - name: data.inputs_manager.InputsManager
+          members: [download_population_raster, download_water_bodies, find_most_granular_admin, filter_points_within_boundary, get_admin_gdf, get_utm_epsg]

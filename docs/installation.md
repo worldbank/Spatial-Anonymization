@@ -1,4 +1,6 @@
-# Installation
+---
+title: "Installation"
+---
 
 The package runs on Windows, macOS and Linux with Python 3.10 or later. Everything it needs
 installs with `pip`, including the geospatial libraries (GDAL ships inside them). You do **not**
@@ -22,22 +24,26 @@ see [Without git](#without-git).
    *Terminal*.
 3. **Create a separate environment** for this project, so it doesn't clash with other packages:
 
-    === "pip / venv"
+::: {.panel-tabset}
 
-        ```bash
-        python -m venv spatial-anon
-        # Windows:
-        spatial-anon\Scripts\activate
-        # macOS / Linux:
-        source spatial-anon/bin/activate
-        ```
+## pip / venv
 
-    === "conda"
+```bash
+python -m venv spatial-anon
+# Windows:
+spatial-anon\Scripts\activate
+# macOS / Linux:
+source spatial-anon/bin/activate
+```
 
-        ```bash
-        conda create -n spatial-anon python=3.12
-        conda activate spatial-anon
-        ```
+## conda
+
+```bash
+conda create -n spatial-anon python=3.12
+conda activate spatial-anon
+```
+
+:::
 
 4. **Install the package**, plus Jupyter to run the tutorials:
 
@@ -77,14 +83,15 @@ pip install -e ".[dev,notebook]"
 pytest
 ```
 
-To preview the documentation locally:
+To preview the documentation locally, install [Quarto](https://quarto.org/docs/get-started/),
+then:
 
 ```bash
 pip install -r docs/requirements.txt
-mkdocs serve
+cd docs
+quartodoc build      # generates the API reference pages
+quarto preview       # opens the site in your browser
 ```
-
-then open <http://127.0.0.1:8000/Spatial-Anonymization/>.
 
 ## Troubleshooting
 

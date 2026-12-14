@@ -15,7 +15,7 @@ anonymization](https://unstats.un.org/unsd/statcom/52nd-session/documents/BG-3l-
 and extend them. The package adds options such as displacement radii set by local population density
 and a choice of which administrative boundaries points must stay within. It also records diagnostics
 for every run, and new techniques continue to be developed and tested ([how the methods compare with
-DHS](https://worldbank.github.io/Spatial-Anonymization/methodology/#differences-from-the-dhs-procedure)).
+DHS](https://worldbank.github.io/Spatial-Anonymization/dhs-comparison.html)).
 One function call displaces every point and saves a public file without the true coordinates, plus a
 record of the settings and checks used. It is free and open source, and needs no ArcGIS or other
 paid software.
@@ -34,7 +34,7 @@ planned.
 3. **Check constraints**: the new point must stay in the same admin unit as the true point, and
    optionally off water. If it fails, draw again.
 
-Details: [How it works](https://worldbank.github.io/Spatial-Anonymization/methodology/).
+Details: [How it works](https://worldbank.github.io/Spatial-Anonymization/methodology.html).
 
 ## Install
 
@@ -46,7 +46,7 @@ pip install git+https://github.com/worldbank/Spatial-Anonymization.git
 
 The geospatial libraries (including GDAL) come as wheels, so no separate GDAL install is needed.
 Step-by-step instructions for people new to Python are in the
-[installation guide](https://worldbank.github.io/Spatial-Anonymization/installation/).
+[installation guide](https://worldbank.github.io/Spatial-Anonymization/installation.html).
 
 ## Quickstart
 
@@ -96,7 +96,7 @@ and `plot_before_after` (see the tutorial).
 | [Downloading geospatial inputs](notebooks/downloading_geospatial_inputs.ipynb) | Download admin boundaries, population rasters and water bodies. |
 
 To use it on your own data, follow the checklist in
-[Use it on your own survey](https://worldbank.github.io/Spatial-Anonymization/your-survey/).
+[Use it on your own survey](https://worldbank.github.io/Spatial-Anonymization/your-survey.html).
 
 ## Development
 
@@ -106,8 +106,8 @@ cd Spatial-Anonymization
 pip install -e ".[dev,notebook]"
 pytest -m "not download"          # offline tests
 
-pip install -r docs/requirements.txt
-mkdocs serve                       # preview: http://127.0.0.1:8000/Spatial-Anonymization/
+pip install -r docs/requirements.txt   # plus Quarto itself: https://quarto.org
+cd docs && quartodoc build && quarto preview   # opens the site in your browser
 ```
 
 This package is developed as part of DECAT's Survey Geo-enhancement project.

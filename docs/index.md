@@ -1,4 +1,6 @@
-# Spatial Anonymization
+---
+title: "Spatial Anonymization"
+---
 
 The `spatial-anonymization` package is a Python package developed by the
 Geospatial Operations Support Team (GOST) within the Development Data Group at the World Bank. It
@@ -15,7 +17,7 @@ anonymization](https://unstats.un.org/unsd/statcom/52nd-session/documents/BG-3l-
 and extend them. The package adds options such as displacement radii set by local population density
 and a choice of which administrative boundaries points must stay within. It also records diagnostics
 for every run, and new techniques continue to be developed and tested ([how the methods compare with
-DHS](methodology.md#differences-from-the-dhs-procedure)). One function call displaces every point
+DHS](dhs-comparison.md)). One function call displaces every point
 and saves a public file without the true coordinates, plus a record of the settings and checks used.
 It is free and open source, and needs no ArcGIS or other paid software.
 
@@ -68,12 +70,13 @@ df_anon = anonymize_survey_coordinates(
 The [Usage Examples](tutorials/usage-examples.ipynb) tutorial walks through the same run and
 reviews the results.
 
-!!! warning "The returned DataFrame still contains the true coordinates"
-    `anonymize_survey_coordinates` returns the true coordinates alongside the displaced ones, so
-    you can run diagnostics. Never publish that DataFrame. By default no file written to disk
-    contains true coordinates; **publish only the `anonymized_public.*` files**. If you pass
-    `save_true_coordinates=True` for QA, keep `anonymized.csv` and `intermediate_data/` private.
-    See [Outputs and privacy](outputs.md).
+::: {.callout-warning title="The returned DataFrame still contains the true coordinates"}
+`anonymize_survey_coordinates` returns the true coordinates alongside the displaced ones, so
+you can run diagnostics. Never publish that DataFrame. By default no file written to disk
+contains true coordinates; **publish only the `anonymized_public.*` files**. If you pass
+`save_true_coordinates=True` for QA, keep `anonymized.csv` and `intermediate_data/` private.
+See [Outputs and privacy](outputs.md).
+:::
 
 ## Status
 
@@ -88,4 +91,4 @@ reviews the results.
 
 - [Installation](installation.md): step by step, including for people new to Python.
 - [Use it on your own survey](your-survey.md): a checklist from data preparation to release.
-- [API reference](api.md): every function and parameter.
+- [API reference](reference/index.qmd): every function and parameter.

@@ -4,14 +4,14 @@ Everything here runs **offline** on the built-in synthetic data (Zomba, Malawi).
 GPS is used anywhere in the demo.
 
 The timed talk track for the 10-minute BBL slot (what to click and say, fallbacks, likely
-questions) is in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+questions) is in [DEMO_SCRIPT.md](https://github.com/worldbank/Spatial-Anonymization/blob/main/demo/DEMO_SCRIPT.md).
 
 ## Before the session (with internet)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install "spatial-anonymization[notebook] @ git+https://github.com/worldbank/Spatial-Anonymization.git"
-pip install -r docs/requirements.txt                     # only for the offline docs fallback
+pip install -r docs/requirements.txt                     # only for the offline docs fallback (plus Quarto: quarto.org)
 ```
 
 Then, still online, do a full dry run:
@@ -33,7 +33,6 @@ Open `notebooks/usage_examples.ipynb` and run the cells one at a time.
    every result is already there. Don't press *Restart & Clear Output*.
 2. **Script.** `python demo/run_demo.py` prints the same results in the terminal and saves the
    map to `demo_outputs/before_after.png`.
-3. **Docs site, offline.** From the repository root, `mkdocs serve`, then open
-   <http://127.0.0.1:8000/Spatial-Anonymization/tutorials/usage-examples/>. Same notebook,
-   rendered, no network needed.
+3. **Docs site, offline.** From the `docs/` folder, `quarto preview`, then open the Quickstart
+   page it serves. Same notebook, rendered, no network needed.
 4. **Screenshots.** `docs/assets/demo/inputs.png` and `docs/assets/demo/before_after.png`.
