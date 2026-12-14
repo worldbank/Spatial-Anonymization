@@ -1,6 +1,6 @@
 import numpy as np
 
-from spatial_anonymization.geospatial.radius import (
+from spatial_anonymization.geoprocessing.radius import (
     sample_donut_radius,
 )
 

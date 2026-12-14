@@ -252,3 +252,167 @@ def plot_displacement_comparison(
     print(f"[Visualization] Map saved to {output_path}")
 
     return m
+
+
+def plot_before_after(
+    df: pd.DataFrame,
+    admin_gdf: Optional[gpd.GeoDataFrame] = None,
+    *,
+    lon_col: str = "lon",
+    lat_col: str = "lat",
+    lon_anon_col: str = "lon_anon",
+    lat_anon_col: str = "lat_anon",
+    urban_col: Optional[str] = None,
+    radius_col: str = "max_radius_assigned",
+    examples: Optional[list] = None,
+    title: Optional[str] = None,
+    output_path: Optional[Union[str, Path]] = None,
+):
+    """
+    Draw a static before/after map of true and displaced points.
+
+    Works offline (matplotlib only, no web tiles). The figure has:
+
+    - **Overview (left):** every point, with a line from its true location to
+      its displaced location, over the admin boundaries.
+    - **Examples (right):** up to three close-ups, one per maximum radius
+      (e.g. urban 2 km, rural 5 km, rural 10 km). Each shows the dashed
+      maximum-radius circle, the point's own admin unit (shaded) and where
+      the point ended up. By default the example for each radius is the
+      point that needed the most attempts, i.e. where the admin-unit check
+      rejected candidates before one was accepted.
+
+    Distances are drawn in metres in the local UTM zone, so circles are exact.
+
+    Args:
+        df: Output of ``anonymize_survey_coordinates`` (true and displaced
+            coordinates; ``max_radius_assigned`` and ``attempts`` are used
+            for the examples when present).
+        admin_gdf: Admin boundaries to draw (optional).
+        lon_col: True longitude column.
+        lat_col: True latitude column.
+        lon_anon_col: Displaced longitude column. Default ``"lon_anon"``.
+        lat_anon_col: Displaced latitude column. Default ``"lat_anon"``.
+        urban_col: Urban/rural column, used to label the examples.
+        radius_col: Column with each point's maximum radius in metres.
+        examples: Row positions (0-based, after dropping rows without
+            displaced coordinates) to use as examples instead of the default.
+        title: Optional figure title.
+        output_path: If given, save the figure (PNG, SVG or PDF).
+
+    Returns:
+        matplotlib.figure.Figure
+
+    Note:
+        This map shows true locations. Use it for QA and with synthetic data
+        only; never publish it for a real survey.
+    """
+    import matplotlib.pyplot as plt
+    from matplotlib.gridspec import GridSpec
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Circle, Patch
+
+    from spatial_anonymization.geoprocessing.geo_utils import get_utm_epsg
+
+    true_c, disp_c, line_c, circ_c = "#3A3A3A", "#1F6F66", "#9A9A9A", "#C2711B"
+    unit_fill, unit_edge, own_fill = "#F4F4F1", "#8C8C8C", "#DCEBE8"
+
+    missing = [c for c in (lon_col, lat_col, lon_anon_col, lat_anon_col) if c not in df.columns]
+    if missing:
+        raise ValueError(f"Missing required columns: {missing}")
+    work = df.dropna(subset=[lon_col, lat_col, lon_anon_col, lat_anon_col]).reset_index(drop=True)
+    if work.empty:
+        raise ValueError("No rows with both true and displaced coordinates.")
+
+    epsg = get_utm_epsg(float(work[lon_col].mean()), float(work[lat_col].mean()))
+    true_pts = gpd.GeoSeries(gpd.points_from_xy(work[lon_col], work[lat_col]), crs=4326).to_crs(epsg)
+    disp_pts = gpd.GeoSeries(gpd.points_from_xy(work[lon_anon_col], work[lat_anon_col]), crs=4326).to_crs(epsg)
+    tx, ty = true_pts.x.to_numpy(), true_pts.y.to_numpy()
+    dx, dy = disp_pts.x.to_numpy(), disp_pts.y.to_numpy()
+    admin_utm = admin_gdf.to_crs(epsg).reset_index(drop=True) if admin_gdf is not None else None
+
+    def _style(ax):
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+
+    # ---- pick examples: one per radius class, most attempts first ----
+    if examples is None and radius_col in work.columns:
+        examples = []
+        has_attempts = "attempts" in work.columns
+        for r in sorted(work[radius_col].dropna().unique()):
+            sub = work[work[radius_col] == r]
+            if has_attempts:
+                sub = sub.sort_values("attempts", ascending=False, kind="stable")
+            examples.append(int(sub.index[0]))
+    examples = list(examples or [])[:3]
+
+    fig = plt.figure(figsize=(14, 7.2))
+    gs = GridSpec(2, 3, figure=fig, width_ratios=[2.2, 1, 1], wspace=0.08, hspace=0.32,
+                  left=0.01, right=0.99, bottom=0.02, top=0.84 if title else 0.9)
+    ax0 = fig.add_subplot(gs[:, 0])
+    ex_axes = [fig.add_subplot(gs[0, 1]), fig.add_subplot(gs[0, 2]), fig.add_subplot(gs[1, 1])]
+    leg_ax = fig.add_subplot(gs[1, 2])
+    leg_ax.axis("off")
+
+    # ---- overview ----
+    if admin_utm is not None:
+        admin_utm.plot(ax=ax0, facecolor=unit_fill, edgecolor=unit_edge, linewidth=0.8)
+    for i in range(len(work)):
+        ax0.plot([tx[i], dx[i]], [ty[i], dy[i]], color=line_c, linewidth=0.8, zorder=2)
+    ax0.scatter(tx, ty, s=14, color=true_c, zorder=3)
+    ax0.scatter(dx, dy, s=16, color=disp_c, zorder=4)
+    ax0.set_title(f"All points ({len(work)})", fontsize=12)
+    _style(ax0)
+
+    # ---- examples ----
+    for k, ax in enumerate(ex_axes):
+        if k >= len(examples):
+            ax.axis("off")
+            continue
+        i = examples[k]
+        r = float(work.at[i, radius_col]) if radius_col in work.columns else float(
+            ((tx[i] - dx[i]) ** 2 + (ty[i] - dy[i]) ** 2) ** 0.5)
+        half = r * 1.3
+        if admin_utm is not None:
+            admin_utm.plot(ax=ax, facecolor=unit_fill, edgecolor=unit_edge, linewidth=0.8)
+            own = admin_utm[admin_utm.contains(true_pts.iloc[i])]
+            if not own.empty:
+                own.plot(ax=ax, facecolor=own_fill, edgecolor=disp_c, linewidth=1.2)
+        ax.add_patch(Circle((tx[i], ty[i]), r, fill=False, linestyle="--", linewidth=1.4,
+                            edgecolor=circ_c, zorder=5))
+        ax.annotate("", xy=(dx[i], dy[i]), xytext=(tx[i], ty[i]),
+                    arrowprops=dict(arrowstyle="->", color=true_c, linewidth=1.2), zorder=6)
+        ax.scatter([tx[i]], [ty[i]], s=36, color=true_c, zorder=7)
+        ax.scatter([dx[i]], [dy[i]], s=40, color=disp_c, zorder=8)
+        ax.set_xlim(tx[i] - half, tx[i] + half)
+        ax.set_ylim(ty[i] - half, ty[i] + half)
+        moved = ((tx[i] - dx[i]) ** 2 + (ty[i] - dy[i]) ** 2) ** 0.5 / 1000
+        label = str(work.at[i, urban_col]).capitalize() + ", " if urban_col and urban_col in work.columns else ""
+        tries = ""
+        if "attempts" in work.columns:
+            n = int(work.at[i, "attempts"])
+            tries = f"\n{n} attempt{'s' if n != 1 else ''}"
+        ax.set_title(f"{label}up to {r / 1000:g} km\nmoved {moved:.1f} km{tries}", fontsize=10)
+        _style(ax)
+
+    handles = [
+        Line2D([], [], marker="o", linestyle="", color=true_c, label="True location"),
+        Line2D([], [], marker="o", linestyle="", color=disp_c, label="Displaced location"),
+        Line2D([], [], color=line_c, label="Displacement"),
+        Line2D([], [], color=circ_c, linestyle="--", label="Maximum radius"),
+    ]
+    if admin_utm is not None:
+        handles += [
+            Patch(facecolor=unit_fill, edgecolor=unit_edge, label="Admin unit"),
+            Patch(facecolor=own_fill, edgecolor=disp_c, label="Point's own admin unit"),
+        ]
+    leg_ax.legend(handles=handles, loc="center", frameon=False, fontsize=10)
+    if title:
+        fig.suptitle(title, fontsize=14, y=0.99)
+
+    if output_path is not None:
+        fig.savefig(output_path, dpi=150, bbox_inches="tight")
+    return fig

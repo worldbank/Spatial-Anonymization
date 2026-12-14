@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0.0"]
+requires = ["setuptools>=77.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "spatial-anonymization"
 version = "0.1.0"
 description = "A Python package for anonymizing GPS coordinates from household surveys"
 readme = {file = "README.md", content-type = "text/markdown"}
-license = {file = "LICENSE.md", content-type = "text/markdown"}
+license-files = ["LICENSE.md"]
 keywords = ["Spatial Anonymization", "DECAT, World Bank", "Household surveys"]
 authors = [
   {name="World Bank Development Data Group, GOST team", email="gostb@worldbank.org"},
@@ -28,8 +28,6 @@ classifiers = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "boto3>=1.24.28",
-    "botocore>=1.27.59",
     "geopandas>=0.14.0",
     "numpy>=1.26.0",
     "pandas>=2.0.0",
@@ -40,7 +38,6 @@ dependencies = [
     "scikit-image>=0.22.0",
     "scipy>=1.11.0",
     "shapely>=2.0.0",
-    "pytest>=9.0.2",
     "rasterstats>=0.20.0",
     "pyyaml>=6.0.3",
     "tqdm>=4.67.3",
@@ -50,6 +47,8 @@ dependencies = [
 
 [project.optional-dependencies]
 notebook = ["notebook>=7.0.0"]
+# Only needed by spatial_anonymization.legacy.utils (deprecated S3 land-cover download)
+legacy = ["boto3>=1.24.28", "botocore>=1.27.59"]
 dev = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
@@ -61,6 +60,10 @@ dev = [
 "Homepage" = "https://github.com/worldbank/Spatial-Anonymization"
 "Bug Reports" = "https://github.com/worldbank/Spatial-Anonymization"
 "Source" = "https://github.com/worldbank/Spatial-Anonymization"
+
+[tool.setuptools.package-data]
+# Synthetic sample data used by the tutorials, quickstart and tests.
+"spatial_anonymization.data" = ["sample/*.csv", "sample/*.geojson", "sample/*.md"]
 
 [tool.setuptools.dynamic]
 # version = {attr = "spatial-anonymization.__version__"}

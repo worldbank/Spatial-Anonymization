@@ -1,6 +1,6 @@
 import pytest
 
-from spatial_anonymization.population import find_radius_for_population
+from spatial_anonymization.geoprocessing.population import find_radius_for_population
 
 
 def test_population_radius_reaches_threshold():

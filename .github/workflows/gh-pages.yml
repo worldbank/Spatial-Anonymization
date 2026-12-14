@@ -1,20 +1,22 @@
-name: Publish to GitHub Pages
+name: Publish docs to GitHub Pages
+
+# Builds the MkDocs site. Pull requests: build and check only.
+# Pushes to main: build, check and deploy to
+# https://worldbank.github.io/Spatial-Anonymization/
+# (repo Settings -> Pages -> Source must be "GitHub Actions").
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
-# Pages source is set to "GitHub Actions" in the repo settings.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -24,19 +26,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Notebooks are rendered from saved outputs (execute_notebooks: off),
-      # so the package and its geospatial dependencies are not installed here.
-      - name: Dependencies
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      # Notebooks are rendered from saved outputs, and the API reference is
+      # read from the source, so the package itself is not installed here.
+      - name: Install MkDocs
         run: pip install -r docs/requirements.txt
-      - name: Build
-        run: jupyter-book build . --config docs/_config.yml --toc docs/_toc.yml --warningiserror --keep-going
+      - name: Check notebook outputs (no confidential data, no local paths)
+        run: python scripts/check_notebook_outputs.py
+      - name: Build site
+        run: mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: "1"
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
-          path: ./_build/html
+          path: ./site
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -92,4 +92,9 @@ _build/
 .env
 
 # data
-data/
+/data/
+# Demo/tutorial run outputs
+demo_outputs/
+
+# MkDocs build output
+site/

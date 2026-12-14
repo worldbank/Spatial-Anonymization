@@ -54,8 +54,8 @@ def create_synthetic_displacement_data(
     )
 
 
-def test_plot_displacement_comparison_saves_html():
-    """Generates 1000 synthetic points and saves the comparison map to /output."""
+def test_plot_displacement_comparison_saves_html(tmp_path):
+    """Generates 1000 synthetic points and saves the comparison map to a temp folder."""
     if importlib.util.find_spec("folium") is None:
         pytest.skip("folium is not installed")
 
@@ -63,9 +63,7 @@ def test_plot_displacement_comparison_saves_html():
 
     df = create_synthetic_displacement_data(n_points=1000)
 
-    output_dir = Path("output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "displacement_comparison_test.html"
+    output_path = tmp_path / "displacement_comparison_test.html"
 
     plot_displacement_comparison(
         df,

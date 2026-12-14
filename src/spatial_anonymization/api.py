@@ -6,6 +6,8 @@ anonymization workflows, abstracting away the complexity of
 creating InputsManager and AnonymizationParams objects.
 """
 
+import re
+
 import pandas as pd
 from dataclasses import replace as dc_replace
 from pathlib import Path
@@ -18,6 +20,7 @@ import pandas as pd
 from spatial_anonymization.core.anonymizer import SurveyAnonymizer
 from spatial_anonymization.config.params import AnonymizationParams
 from spatial_anonymization.config.presets import get_preset
+from spatial_anonymization.core.release import to_public_release  # noqa: F401  (re-exported)
 from spatial_anonymization.data.inputs_manager import InputsManager
 
 
@@ -31,7 +34,7 @@ def _print_config(
 ) -> None:
     """Print a prettified, annotated summary of the active anonymization config."""
 
-    W = 72  # box inner width
+    W = 84  # box inner width (fits the longest parameter description)
 
     def _row(param: str, value, description: str) -> str:
         val_str = str(value)
@@ -179,11 +182,14 @@ def anonymize_survey_coordinates(
     out_lat_col: str = "lat_anon",
     output_dir: Optional[str] = None,
     extract_displaced_population: Optional[bool] = None,
+    save_true_coordinates: bool = False,
+    public_drop_cols: Optional[list] = None,
 ) -> pd.DataFrame:
     """
     Anonymize survey GPS coordinates.
 
     This function supports two usage modes:
+
     1. Provide a pre-configured AnonymizationParams object via `config`
     2. Specify anonymization parameters individually (method, max_distance, etc.)
 
@@ -217,8 +223,10 @@ def anonymize_survey_coordinates(
         rural_value (str):
             Value in urban_rural_col representing rural areas. Default: "rural".
         method (str, optional):
-            Anonymization method: "dhs", "donut", or "population_adaptive".
-            Selects the preset to use as base config. Default: None (uses "dhs").
+            Name of the preset to start from. In v0.1.0 only "dhs" has a
+            preset (the default). Donut and population-adaptive settings are
+            experimental and must be passed through ``config`` as an
+            ``AnonymizationParams`` object.
         max_distance (float, optional):
             Fallback maximum displacement distance in meters.
             If None, inherits from preset. DHS default: 5000.
@@ -235,8 +243,11 @@ def anonymize_survey_coordinates(
             Larger maximum distance for rural subset (DHS-style).
             If None, inherits from preset. DHS default: 10000.
         rural_extra_proportion (float, optional):
-            Proportion of rural points receiving extra displacement.
-            If None, inherits from preset. DHS default: 0.01.
+            Share of rural points (0 to 1) that may be displaced up to
+            rural_extra_max_distance instead of rural_max_distance. If None,
+            inherits from the preset. The DHS preset uses 0.1 (10%), a
+            deliberate departure from DHS SAR7, which uses 0.01 (1%). Pass
+            ``rural_extra_proportion=0.01`` to match DHS exactly.
         admin_level (int, optional):
             Administrative level (0=country, 1=region, 2=district, etc.).
             If None, inherits from preset. DHS default: 2.
@@ -257,9 +268,12 @@ def anonymize_survey_coordinates(
         utm_epsg (int, optional):
             UTM EPSG code for distance calculations. If None, inferred from admin boundaries.
         max_attempts (int):
-            Maximum retry attempts per point. Default: 50.
+            Maximum retry attempts per point. Default: 100.
         random_seed (int, optional):
-            Random seed for reproducibility.
+            Random seed for reproducibility. Only reproducible with
+            ``n_workers=1``; worker processes draw their own random numbers.
+            Keep the seed private: anyone with the seed and the method can
+            regenerate the displacement.
         n_workers (int, optional):
             Number of parallel worker processes. None = all CPU cores.
             Set to 1 to force sequential execution.
@@ -270,10 +284,27 @@ def anonymize_survey_coordinates(
         output_dir (str, optional):
             Root output directory.  Creates an ``anonymization_outputs/``
             sub-tree with ``processing_logs/``, ``intermediate_data/``,
-            and ``output_data/`` folders.
+            and ``output_data/`` folders. ``output_data/anonymized_public.csv``
+            and ``.geojson`` are the files to publish: they contain no true
+            coordinates.
+        extract_displaced_population (bool, optional):
+            If a population raster is available, add the population within
+            ``displaced_pop_radius_m`` of each displaced point.
+        save_true_coordinates (bool):
+            Default False: no file written by the run contains true
+            coordinates. Set to True to also write internal QA files that
+            contain the TRUE coordinates (``output_data/anonymized.csv`` and
+            ``.geojson``, and the coordinates of dropped and failed points in
+            ``intermediate_data/``). Never publish those files.
+        public_drop_cols (list, optional):
+            Extra columns to leave out of the public-release files, for
+            example village names or anything else that reveals location.
 
     Returns:
-        DataFrame: Input data with added anonymized coordinate columns.
+        DataFrame: Input data with added anonymized coordinate columns. It
+        still contains the true coordinates (needed for diagnostics), so do
+        not publish it; publish ``anonymized_public.csv`` or the result of
+        ``to_public_release()``.
 
     Examples:
         Using individual parameters (admin boundaries auto-downloaded):
@@ -306,12 +337,13 @@ def anonymize_survey_coordinates(
         ...     rural_max_distance=5000
         ... )
 
-        Loading config from file:
-        >>> config = AnonymizationParams.from_yaml("my_config.yaml")
+        Write nothing to disk that contains true coordinates:
         >>> df_anon = anonymize_survey_coordinates(
         ...     df=survey_data,
-        ...     country_iso3="TZA",
-        ...     config=config
+        ...     country_iso3="MWI",
+        ...     admin_boundaries="path/to/districts.shp",
+        ...     output_dir="outputs",
+        ...     save_true_coordinates=True,   # internal QA copy; do not publish
         ... )
     """
     # Create or use provided config
@@ -338,6 +370,11 @@ def anonymize_survey_coordinates(
         if rural_extra_max_distance is not None:
             _overrides["rural_extra_max_distance"] = rural_extra_max_distance
         if rural_extra_proportion is not None:
+            if not 0 <= rural_extra_proportion <= 1:
+                raise ValueError(
+                    "rural_extra_proportion must be between 0 and 1 "
+                    f"(e.g. 0.01 for 1%), got {rural_extra_proportion!r}"
+                )
             _overrides["rural_extra_proportion"] = rural_extra_proportion
         if admin_level is not None:
             _overrides["admin_level"] = admin_level
@@ -402,6 +439,7 @@ def anonymize_survey_coordinates(
         auto_download=auto_download,
         download_dir=download_dir,
         output_dir=output_dir,
+        save_true_coordinates=save_true_coordinates,
     )
 
     print(
@@ -465,6 +503,8 @@ def anonymize_survey_coordinates(
         rural_value=rural_value,
         out_lon_col=out_lon_col,
         out_lat_col=out_lat_col,
+        save_true_coordinates=save_true_coordinates,
+        public_drop_cols=public_drop_cols,
     )
 
     # Write run summary
@@ -576,6 +616,19 @@ def validate_input_schema(
                 )
     print("All Input Data Schema Validations Passed!")
 
+_COORD_TOKENS = {"lat", "lon", "lng", "long", "latitude", "longitude"}
+_XY_NAMES = {"x", "y", "x_coord", "y_coord", "xcoord", "ycoord", "point_x", "point_y"}
+
+
+def _looks_like_coord_column(col) -> bool:
+    """True if a column name looks like a coordinate column (whole-token match)."""
+    name = str(col).lower()
+    if name in _XY_NAMES:
+        return True
+    tokens = [t for t in re.split(r"[^a-z0-9]+", name) if t]
+    return any(t in _COORD_TOKENS for t in tokens)
+
+
 def export_anonymized_data(
     df: pd.DataFrame,
     output_path: Union[str, Path],
@@ -585,6 +638,7 @@ def export_anonymized_data(
     lat_col: str = "lat_anon",
     crs: str = "EPSG:4326",
     drop_original_coords: bool = False,
+    original_coord_cols: Optional[list] = None,
     columns: Optional[list] = None,
     **kwargs
 ) -> Path:
@@ -610,8 +664,16 @@ def export_anonymized_data(
             Coordinate reference system for output. Default: "EPSG:4326" (WGS84).
         drop_original_coords (bool):
             If True, removes original (non-anonymized) coordinate columns before export.
-            Useful for ensuring original locations are not included in output files.
-            Default: False.
+            Columns are matched by whole name parts, not substrings: a column is
+            dropped if its name, split on ``_``/spaces/punctuation, contains
+            ``lat``, ``lon``, ``lng``, ``latitude`` or ``longitude``
+            (e.g. ``lat_ea_ctr``, ``latitude_tablet``, ``saq19__Longitude``), or is
+            ``x``/``y``/``x_coord``/``y_coord``. Columns such as ``tax`` or
+            ``survey_year`` are kept. Default: False.
+        original_coord_cols (list, optional):
+            Exact names of the original coordinate columns to drop. Use this
+            when your columns don't follow the naming patterns above. Implies
+            ``drop_original_coords=True``.
         columns (list, optional):
             Specific columns to include in export. If None, exports all columns.
             Geometry column is always included for geospatial formats.
@@ -705,23 +767,24 @@ def export_anonymized_data(
     df_export = df.copy()
     
     # Drop original coordinates if requested
+    if original_coord_cols:
+        missing = [c for c in original_coord_cols if c not in df_export.columns]
+        if missing:
+            raise ValueError(f"original_coord_cols not found in DataFrame: {missing}")
+        drop_original_coords = True
+
     if drop_original_coords:
-        # Try to identify original coordinate columns (common patterns)
-        original_coord_patterns = [
-            'lat', 'lon', 'latitude', 'longitude',
-            'y', 'x', 'lat_orig', 'lon_orig'
+        cols_to_drop = [
+            col for col in df_export.columns
+            if col not in (lon_col, lat_col)
+            and (
+                (original_coord_cols and col in original_coord_cols)
+                or _looks_like_coord_column(col)
+            )
         ]
-        
-        cols_to_drop = []
-        for col in df_export.columns:
-            col_lower = col.lower()
-            # Don't drop the anonymized columns
-            if col == lon_col or col == lat_col:
-                continue
-            # Drop if matches pattern
-            if any(pattern in col_lower for pattern in original_coord_patterns):
-                cols_to_drop.append(col)
-        
+        if "geometry" in df_export.columns and "geometry" not in cols_to_drop:
+            cols_to_drop.append("geometry")
+
         if cols_to_drop:
             df_export = df_export.drop(columns=cols_to_drop)
             import warnings

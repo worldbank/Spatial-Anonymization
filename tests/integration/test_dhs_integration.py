@@ -53,6 +53,17 @@ URBAN_VALUE = "URBAN"
 RURAL_VALUE = "RURAL"
 
 
+# These tests run on confidential Malawi IHS data that exists only on the
+# maintainer's machine; elsewhere they are skipped.
+pytestmark = [
+    pytest.mark.integration,
+    pytest.mark.skipif(
+        not (FILE_COORDS.exists() and FILE_ADM2.exists()),
+        reason="Confidential Malawi test data not available on this machine.",
+    ),
+]
+
+
 # ======================================================================================
 # HELPERS
 # ======================================================================================
@@ -368,7 +379,8 @@ def test_dhs_output_files_saved(
     output_dir: Path,
 ) -> None:
     """
-    Verify that anonymization saves both a CSV and a GeoJSON of anonymized coordinates.
+    Verify that anonymization saves the public-release CSV and GeoJSON, and (by
+    default) no internal file with true coordinates.
 
     Parameters
     ----------
@@ -379,8 +391,9 @@ def test_dhs_output_files_saved(
     """
     data_dir = output_dir / "anonymization_outputs" / "output_data"
 
-    csv_path = data_dir / "anonymized.csv"
-    geojson_path = data_dir / "anonymized.geojson"
+    csv_path = data_dir / "anonymized_public.csv"
+    geojson_path = data_dir / "anonymized_public.geojson"
+    assert not (data_dir / "anonymized.csv").exists(), "True-coordinate QA file written by default."
 
     # ---------- files exist ----------
     assert csv_path.exists(), f"Expected CSV not found: {csv_path}"

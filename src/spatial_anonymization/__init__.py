@@ -5,13 +5,18 @@ A toolkit for anonymizing survey GPS coordinates using DHS-style displacement,
 donut geomasking, and population-adaptive methods.
 """
 
-__version__ = "1.0.0"
+__version__ = "0.1.0"
 
 # High-level user-facing API
 from spatial_anonymization.api import (
     anonymize_survey_coordinates,
-    export_anonymized_data
+    export_anonymized_data,
+    validate_input_schema,
+    to_public_release,
 )
+
+# Synthetic sample data for tutorials and demos
+from spatial_anonymization.data.samples import load_sample_data, sample_data_path
 
 # Core classes for advanced usage
 from spatial_anonymization.core.anonymizer import SurveyAnonymizer
@@ -29,6 +34,11 @@ __all__ = [
     # Simple API
     "anonymize_survey_coordinates",
     "export_anonymized_data",
+    "validate_input_schema",
+    "to_public_release",
+    # Sample data
+    "load_sample_data",
+    "sample_data_path",
     # Advanced classes
     "SurveyAnonymizer",
     "AnonymizationParams",

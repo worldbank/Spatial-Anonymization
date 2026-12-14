@@ -13,7 +13,10 @@ Relationship between Params and Presets:
     directly or customize them by overriding specific parameters.
 
 Available presets:
-    - DHS: Standard DHS displacement (2km urban, 5km rural, 10% at 10km)
+    - DHS: DHS-style displacement (2km urban, 5km rural, 10% of rural up to 10km).
+      Note: DHS SAR7 sends 1% of rural clusters up to 10 km. This package
+      uses 10% on purpose (more protection for rural points). Pass
+      ``rural_extra_proportion=0.01`` to match DHS exactly.
 
 Usage:
     ```python
@@ -54,7 +57,10 @@ from spatial_anonymization.config.params import AnonymizationParams
 # Key Features:
 #   - Urban areas: Random displacement within 2 km radius
 #   - Rural areas: Random displacement within 5 km radius
-#   - Rural subset (10%): Displaced up to 10 km for enhanced privacy
+#   - Rural subset (10%): Displaced up to 10 km for enhanced privacy.
+#     DELIBERATE DEPARTURE: DHS SAR7 (Burgert et al. 2013, pp. 9, 19) uses 1%
+#     ("every 100th" rural cluster). We keep 10% as the default for stronger
+#     protection of rural points; set rural_extra_proportion=0.01 to match DHS.
 #   - Enforces administrative boundary constraints
 #
 # When to Use:
@@ -74,7 +80,7 @@ DHS = AnonymizationParams(
     urban_max_distance=2000,                # 2km for urban clusters
     rural_max_distance=5000,                # 5km for rural clusters
     rural_extra_max_distance=10000,         # 10km for subset of rural
-    rural_extra_proportion=0.1,            # 10% of rural clusters
+    rural_extra_proportion=0.1,             # 10% of rural clusters (DHS SAR7: 1%; see note above)
     
     # Donut (not used in standard DHS)
     min_distance=0.0,
