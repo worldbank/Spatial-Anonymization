@@ -36,3 +36,12 @@ for old, new in OLD_TO_NEW.items():
     page = out / old / "index.html"
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(TEMPLATE.format(target=target))
+
+# Pages that were merged into another page: redirect to the section that replaced them.
+MERGED = {
+    "dhs-comparison.html": "methodology.html#comparison-with-the-dhs-procedure",
+}
+for old, new in MERGED.items():
+    (out / old).write_text(
+        TEMPLATE.format(target=new).replace(' + location.hash', '')
+    )

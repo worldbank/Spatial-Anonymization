@@ -31,4 +31,4 @@ the method it builds on.
 **The method**
 
 See [References](references.md) for the DHS displacement procedure and the UNSD guidelines, and
-[Comparison with DHS](dhs-comparison.md) for where this package departs from DHS.
+[Comparison with DHS](methodology.md#comparison-with-the-dhs-procedure) for where this package departs from DHS.

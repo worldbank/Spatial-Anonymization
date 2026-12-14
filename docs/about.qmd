@@ -5,7 +5,7 @@ title: "About"
 `spatial-anonymization` is developed by the Geospatial Operations Support Team (GOST) within the
 Development Data Group at the World Bank.
 
-- [Comparison with DHS](dhs-comparison.md): where the method follows the DHS displacement
+- [Comparison with DHS](methodology.md#comparison-with-the-dhs-procedure): where the method follows the DHS displacement
   procedure and where it departs from it, on purpose.
 - [References](references.md): the DHS procedure, the UNSD guidelines and other sources.
 - [How to cite](cite.md): citing the package and the method.

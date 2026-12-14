@@ -1,5 +1,5 @@
 ---
-title: "How it works"
+title: "Overview"
 ---
 
 ![How a survey point is displaced. You set the radius policy, either fixed distances by
@@ -17,11 +17,30 @@ to rainfall, distance to roads or night lights) but not *exactly* where. The app
 
 Every point goes through the same three steps.
 
-## Before the steps: drop points outside the boundaries
+## Step 0. Prepare coordinates
 
-Points that fall outside every admin unit you provide (usually GPS errors, such as swapped
-latitude and longitude) are removed before displacement. They are listed in the run log and in
-`intermediate_data/dropped_outside_boundary.csv`, so nothing disappears silently.
+Before displacement, the package runs one basic check: every point must fall inside the admin
+units you provide, or at least inside the national boundary (a point in a small gap between two
+units is kept). Points that fail are usually GPS errors, such as swapped latitude and longitude or a
+missing value recorded as 0, 0. They are removed, counted in the run log and listed in
+`intermediate_data/dropped_outside_boundary.csv` in your output folder (without their coordinates
+unless you set `save_true_coordinates=True`), so nothing disappears silently. Blank coordinates are
+not dropped: the run stops and asks you to fix them first.
+
+::: {.callout-important}
+## This check does not clean your coordinates
+
+A point can be inside the country and still be wrong. The package does not detect:
+
+- points in the wrong place within the country, such as a household recorded in the wrong district
+- device default or fallback locations shared by many households
+- households far from the rest of their enumeration area
+- duplicate or copied coordinates
+
+Check and clean coordinates before running the package, for example by comparing each household
+with the median location of its enumeration area. Displacement protects the locations you give it;
+it does not correct them.
+:::
 
 ## Step 1. Select a radius
 
@@ -42,7 +61,7 @@ contains far fewer people than a 2 km circle in a city, so it would give less pr
 extra 10 km group makes it harder to assume that any rural point is within 5 km of its true
 location. Exactly `round(rural_extra_proportion × number of rural points)` rural points are
 chosen at random for that group. DHS uses 1% here; this package uses 10% on purpose (see
-[Differences from the DHS procedure](#differences-from-the-dhs-procedure)). Pass
+[Comparison with the DHS procedure](#comparison-with-the-dhs-procedure)). Pass
 `rural_extra_proportion=0.01` to match DHS.
 
 **Population threshold (experimental).** With `method="population_adaptive"` (set through an
@@ -95,10 +114,6 @@ avoids endless retry loops, keeps the run time predictable and makes each step t
 its own.
 :::
 
-## Differences from the DHS procedure
-
-This section has moved to [Comparison with DHS](dhs-comparison.md).
-
 ## What displacement does and doesn't protect
 
 Displacement protects against someone finding a respondent from the published coordinates
@@ -115,3 +130,16 @@ Keep these private:
   regenerate the displacement.
 - **Displacement distances.** The distance moved, together with the published point, places the
   true location on a circle; the public-release file leaves it out.
+
+## Comparison with the DHS procedure
+
+The techniques in this package build on the DHS displacement procedure (Burgert et al. 2013, DHS
+Spatial Analysis Reports 7) and extend it.
+
+| | DHS (SAR7) | This package (v0.1.0) |
+| --- | --- | --- |
+| Rural points moved up to 10 km | 1% of rural clusters | 10% by default (`rural_extra_proportion=0.1`); pass `0.01` to match DHS |
+| Distance draw | Uniform between 0 and the radius, so points bunch near the true location | Uniform over the circle's area (`radius × √u`), so points move further on average (rural: about 3.5 km instead of 2.5 km at 5 km) |
+| Admin constraint | Second-level admin unit | Any level you choose (`admin_level`) |
+| Water | No check | Optional: redraw points that land in water (`enforce_water_constraint`) |
+| Radius | Fixed by urban/rural class | Also a population-adaptive radius (experimental) |
