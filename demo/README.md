@@ -3,6 +3,9 @@
 Everything here runs **offline** on the built-in synthetic data (Zomba, Malawi). No real survey
 GPS is used anywhere in the demo.
 
+The timed talk track for the 10-minute BBL slot (what to click and say, fallbacks, likely
+questions) is in [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+
 ## Before the session (with internet)
 
 ```bash

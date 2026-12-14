@@ -72,9 +72,9 @@ and `plot_before_after` (see the tutorial).
 
 > [!WARNING]
 > **True coordinates.** The DataFrame returned by `anonymize_survey_coordinates` keeps the true
-> coordinates for diagnostics, and by default `output_data/anonymized.csv` and the files in
-> `intermediate_data/` contain them too. Publish only the `anonymized_public.*` files, or pass
-> `save_true_coordinates=False` so that nothing written to disk contains true coordinates.
+> coordinates for diagnostics: never publish it. By default no file written to disk contains true
+> coordinates; publish only the `anonymized_public.*` files. If you pass
+> `save_true_coordinates=True` for QA, keep `anonymized.csv` and `intermediate_data/` private.
 
 ## Tutorials
 

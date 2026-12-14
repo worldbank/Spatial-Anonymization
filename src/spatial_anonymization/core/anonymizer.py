@@ -58,7 +58,7 @@ def _worker_anonymize_point_with_radius(
     admin_geom: Optional[Polygon],
     max_radius: Optional[float],
 ) -> dict:
-    """Worker for DHS 10% rural rule: uses provided max_radius if not None."""
+    """Worker for the rural long-tail rule: uses provided max_radius if not None."""
 
     config = _worker_config
     max_attempts = _worker_max_attempts
@@ -327,7 +327,7 @@ class SurveyAnonymizer:
         rural_value: Optional[str] = "rural",
         out_lon_col: str = "lon_anon",
         out_lat_col: str = "lat_anon",
-        save_true_coordinates: bool = True,
+        save_true_coordinates: bool = False,
         public_drop_cols: Optional[list] = None,
     ) -> pd.DataFrame:
         """
@@ -346,10 +346,10 @@ class SurveyAnonymizer:
             rural_value: Value in urban_col representing rural areas.
             out_lon_col: Output anonymized longitude column.
             out_lat_col: Output anonymized latitude column.
-            save_true_coordinates: If True (default), also write the internal
-                QA files ``anonymized.csv``/``.geojson`` and the coordinates
-                of failed points, which contain true coordinates. If False,
-                no file written by this run contains true coordinates.
+            save_true_coordinates: Default False: no file written by this run
+                contains true coordinates. If True, also write the internal QA
+                files ``anonymized.csv``/``.geojson`` and the coordinates of
+                failed points, which contain true coordinates.
             public_drop_cols: Extra columns to leave out of the public-release
                 files (e.g. village names).
 
@@ -416,7 +416,8 @@ class SurveyAnonymizer:
         print(f"[Anonymizer] Displacing {n_total} points")
 
 
-        # --- 10% rural rule assignment (DHS method) ---
+        # --- Rural long-tail assignment: rural_extra_proportion of rural points get
+        #     rural_extra_max_distance (preset 10%; DHS SAR7 uses 1%) ---
         points = []
         assigned_max_radii = []
         rural_indices = []

@@ -23,7 +23,7 @@ DHS preset unless you choose otherwise. The full signature is in the
 | `urban_max_distance` | Maximum displacement for urban points, in metres. | 2000 |
 | `rural_max_distance` | Maximum displacement for rural points, in metres. | 5000 |
 | `rural_extra_max_distance` | Larger maximum for a random subset of rural points, in metres. | 10000 |
-| `rural_extra_proportion` | Share of rural points that get the larger maximum. DHS uses 0.01. | 0.1 |
+| `rural_extra_proportion` | Share of rural points (0–1) that get the larger maximum. The preset's 10% is a deliberate departure from DHS SAR7's 1%; pass `0.01` to match DHS ([why](methodology.md#differences-from-the-dhs-procedure)). | 0.1 |
 | `max_distance` | Maximum for points with no urban/rural class, in metres. | 5000 |
 | `config` | A complete `AnonymizationParams` object; overrides all of the above. | `None` |
 
@@ -44,7 +44,7 @@ DHS preset unless you choose otherwise. The full signature is in the
 | Parameter | What it is | Default |
 | --- | --- | --- |
 | `output_dir` | Folder for outputs, logs and `params.yaml`. Without it, nothing is written to disk. | `None` |
-| `save_true_coordinates` | Write internal QA files that contain true coordinates. Set `False` so that no file written by the run contains them. | `True` |
+| `save_true_coordinates` | Also write internal QA files that contain the true coordinates. By default no file written by the run contains them. Never publish these files. | `False` |
 | `public_drop_cols` | Extra columns to leave out of the public-release file (e.g. village names). | `None` |
 | `n_workers` | Parallel worker processes. `None` uses all cores; `1` runs sequentially. | `None` |
 | `random_seed` | Seed for reproducible runs. Only reproducible with `n_workers=1`. Keep it private. | `None` |

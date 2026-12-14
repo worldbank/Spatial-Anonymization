@@ -29,7 +29,9 @@ def displacement_statistics(
         "p99",
     ),
     include_dhs_checks: bool = True,
-    rural_long_tail_share: float = 0.01,
+    rural_extra_proportion: Optional[float] = None,
+    rural_long_tail_share: Optional[float] = None,
+    radius_col: str = "max_radius_assigned",
 ) -> pd.DataFrame:
     """
     Compute displacement-distance summary statistics between original and
@@ -58,8 +60,21 @@ def displacement_statistics(
         - urban max should be <= 2 km
         - rural max should be <= 10 km
         - rural share above 5 km should be close to the expected long-tail share
-    rural_long_tail_share : float, default=0.01
-        Expected share of rural points displaced beyond 5 km under the DHS rule.
+    rural_extra_proportion : float | None, default=None
+        Share of rural points that were allowed up to 10 km in the run being
+        checked. If None, it is read from ``radius_col`` (the share of rural
+        rows whose assigned maximum radius is above 5 km) when that column is
+        present, and otherwise taken from the DHS preset (0.10; DHS SAR7 uses
+        0.01).
+    rural_long_tail_share : float | None, default=None
+        Expected share of rural points displaced beyond 5 km. If None
+        (recommended), it is computed as ``rural_extra_proportion * 0.75``:
+        distances are drawn uniformly over the area of the circle, so a point
+        allowed up to 10 km lands beyond 5 km with probability
+        1 - (5/10)^2 = 0.75. Pass a value only to override this.
+    radius_col : str, default="max_radius_assigned"
+        Column with each point's assigned maximum radius in metres, as returned
+        by ``anonymize_survey_coordinates``.
 
     Returns
     -------
@@ -180,7 +195,19 @@ def displacement_statistics(
                 )
 
         if rural_key is not None:
-            rural_dist = work.loc[work["Area"] == rural_key, "distance_km"]
+            rural_rows = work.loc[work["Area"] == rural_key]
+            rural_dist = rural_rows["distance_km"]
+            p_extra = rural_extra_proportion
+            if p_extra is None and radius_col in rural_rows.columns and rural_rows[radius_col].notna().any():
+                p_extra = float((rural_rows[radius_col] > 5000).mean())
+            if p_extra is None:
+                from spatial_anonymization.config.presets import DHS
+                p_extra = DHS.rural_extra_proportion
+            expected_tail = (
+                rural_long_tail_share
+                if rural_long_tail_share is not None
+                else p_extra * (1 - (5 / 10) ** 2)
+            )
             if not rural_dist.empty:
                 checks.append(
                     {
@@ -206,8 +233,15 @@ def displacement_statistics(
                 checks.append(
                     {
                         "Area": rural_key,
+                        "Stat": "rural_extra_proportion",
+                        "Distance (Km)": p_extra,
+                    }
+                )
+                checks.append(
+                    {
+                        "Area": rural_key,
                         "Stat": "expected_share_>5km",
-                        "Distance (Km)": rural_long_tail_share,
+                        "Distance (Km)": expected_tail,
                     }
                 )
 

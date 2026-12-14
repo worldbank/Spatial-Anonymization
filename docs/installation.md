@@ -96,6 +96,14 @@ first: `conda install -c conda-forge geopandas rasterio`, then install this pack
 provide your own admin boundaries. Automatic downloads (geoBoundaries, WorldPop, OpenStreetMap)
 are optional.
 
+**`SSLError: certificate verify failed` on downloads.** Downloads check SSL certificates. If your
+organisation's proxy inspects HTTPS traffic, ask IT for its root certificate (a `.pem` file) and
+point Python at it before running, rather than switching verification off:
+
+```bash
+export REQUESTS_CA_BUNDLE=/path/to/corporate-ca.pem   # Windows: set REQUESTS_CA_BUNDLE=...
+```
+
 **`ImportError` after installing.** Make sure the environment you installed into is the one your
 terminal or notebook is using: run `python -c "import sys; print(sys.executable)"`, and in Jupyter
 select the matching kernel.

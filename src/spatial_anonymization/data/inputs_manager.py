@@ -45,7 +45,7 @@ class InputsManager:
         auto_download: bool = True,
         download_dir: Optional[str] = None,
         output_dir: Optional[str] = None,
-        save_true_coordinates: bool = True,
+        save_true_coordinates: bool = False,
     ):
         """
         Args:
@@ -79,8 +79,9 @@ class InputsManager:
                   output_dir/anonymization_outputs/intermediate_data/
                   output_dir/anonymization_outputs/output_data/
             save_true_coordinates (bool):
-                If False, the file of points dropped for falling outside the
-                boundary is written without their coordinates. Default: True.
+                If False (default), the file of points dropped for falling
+                outside the boundary is written without their coordinates and
+                no GeoJSON of them is written. Set True to keep them for QA.
         """
         # Validate that we have either admin_gdf or country_iso3
         if admin_gdf is None and country_iso3 is None:
@@ -419,7 +420,7 @@ class InputsManager:
     def _download_from_geoboundaries(self) -> gpd.GeoDataFrame:
         """
         Download administrative boundaries from geoBoundaries API.
-        Downloads GeoJSON via requests (with verify=False for SSL compatibility)
+        Downloads GeoJSON via requests (SSL certificates are verified)
         and saves locally for caching.
         """
         adm_code = f"ADM{self.admin_level}"
@@ -446,7 +447,7 @@ class InputsManager:
         print(f"Downloading admin boundaries from geoBoundaries: {self.country_iso3} {adm_code}...")
 
         # Step 1: Query the API for metadata
-        response = requests.get(api_url, timeout=30, verify=False)
+        response = requests.get(api_url, timeout=30)
         response.raise_for_status()
         metadata = response.json()
 
@@ -456,7 +457,7 @@ class InputsManager:
             raise ValueError("No download URL found in geoBoundaries response")
 
         # Step 3: Download the GeoJSON file via requests (SSL-safe)
-        dl_response = requests.get(geojson_url, timeout=60, verify=False)
+        dl_response = requests.get(geojson_url, timeout=60)
         dl_response.raise_for_status()
 
         # Step 4: Save to disk, then read with geopandas
@@ -482,7 +483,7 @@ class InputsManager:
     def _download_from_gadm(self) -> gpd.GeoDataFrame:
         """
         Download administrative boundaries from GADM.
-        Downloads JSON via requests (with verify=False for SSL compatibility)
+        Downloads JSON via requests (SSL certificates are verified)
         and saves locally for caching.
         """
         url = f"https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_{self.country_iso3}_{self.admin_level}.json"
@@ -508,7 +509,7 @@ class InputsManager:
         print(f"Downloading admin boundaries from GADM: {self.country_iso3} level {self.admin_level}...")
 
         # Download JSON via requests (SSL-safe)
-        response = requests.get(url, timeout=60, verify=False)
+        response = requests.get(url, timeout=60)
         response.raise_for_status()
 
         # Save to disk, then read with geopandas
@@ -554,7 +555,7 @@ class InputsManager:
         # Download file
         output_path = os.path.join(self.download_dir, f"{country_lower}_worldpop_{year}.tif")
         
-        response = requests.get(url, timeout=60, stream=True, verify=False)
+        response = requests.get(url, timeout=60, stream=True)
         response.raise_for_status()
         
         with open(output_path, 'wb') as f:
@@ -596,7 +597,7 @@ class InputsManager:
         """
         
         try:
-            response = requests.post(overpass_url, data={'data': query}, timeout=120, verify=False)
+            response = requests.post(overpass_url, data={'data': query}, timeout=120)
             response.raise_for_status()
         except requests.exceptions.RequestException as e:
             warnings.warn(

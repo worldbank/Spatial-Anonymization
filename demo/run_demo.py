@@ -58,7 +58,7 @@ def main() -> None:
     banner("4. REVIEW: diagnostics")
     diagnostics.displacement_statistics(
         df_anon, lon_col="lon_ea_ctr", lat_col="lat_ea_ctr", urban_col="urban_rural",
-        stats=("count", "mean", "median", "max"), include_dhs_checks=False,
+        stats=("count", "mean", "median", "max"),
     )
     diagnostics.admin_boundary_check(df_anon, admin, lon_col="lon_ea_ctr", lat_col="lat_ea_ctr")
 

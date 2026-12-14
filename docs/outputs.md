@@ -29,19 +29,19 @@ output_dir/
     │   ├── params.yaml               exact settings used
     │   └── processing_log.txt        run log: dropped, failed, succeeded
     ├── intermediate_data/
-    │   ├── dropped_outside_boundary.csv / .geojson   points outside all admin units
-    │   └── failed_displacement.csv / .geojson        points that never passed the constraints
+    │   ├── dropped_outside_boundary.csv              points outside all admin units (IDs, no coordinates)
+    │   └── failed_displacement.csv                   points that never passed the constraints (IDs, no coordinates)
     └── output_data/
-        ├── anonymized_public.csv / .geojson          THE FILES TO PUBLISH
-        └── anonymized.csv / .geojson                 internal QA, WITH TRUE COORDINATES
+        └── anonymized_public.csv / .geojson          THE FILES TO PUBLISH
 ```
+
+By default (`save_true_coordinates=False`) **no file written by the run contains true
+coordinates**.
 
 | File | Contains true coordinates? | Publish? |
 | --- | --- | --- |
 | `output_data/anonymized_public.csv`, `.geojson` | No | Yes, after reviewing the other columns |
-| `output_data/anonymized.csv`, `.geojson` | **Yes** | Never |
-| `intermediate_data/dropped_outside_boundary.*` | **Yes** | Never |
-| `intermediate_data/failed_displacement.*` | **Yes** | Never |
+| `intermediate_data/dropped_outside_boundary.csv`, `failed_displacement.csv` | No (default) | Internal |
 | `processing_logs/params.yaml` | No | Can be shared to document the method |
 | `processing_logs/processing_log.txt` | No (counts and file paths) | Internal |
 
@@ -53,18 +53,26 @@ The public-release file keeps your other columns and the displaced coordinates, 
   published point puts the true point on a circle);
 - any columns you list in `public_drop_cols`.
 
-### Writing no true coordinates at all
+### Keeping an internal QA copy with true coordinates
 
-Pass `save_true_coordinates=False`. The internal QA files are then not written, and the dropped
-and failed point files list the rows without their coordinates. You still get the full DataFrame
-back in memory for diagnostics.
+If you need the true and displaced coordinates side by side on disk (for example, to check the
+run in GIS software), pass `save_true_coordinates=True`. The run then also writes:
+
+| File | Contains true coordinates? | Publish? |
+| --- | --- | --- |
+| `output_data/anonymized.csv`, `.geojson` | **Yes** | Never |
+| `intermediate_data/dropped_outside_boundary.*` (with coordinates, plus `.geojson`) | **Yes** | Never |
+| `intermediate_data/failed_displacement.*` (with coordinates, plus `.geojson`) | **Yes** | Never |
+
+Keep these on a secure drive and delete them when QA is done. This was the default before the
+change described in the [changelog](https://github.com/worldbank/Spatial-Anonymization/blob/main/CHANGES.md).
 
 ```python
 df_anon = anonymize_survey_coordinates(
     df, country_iso3="MWI", admin_boundaries="tas.shp", admin_level=3,
     urban_rural_col="urban_rural", output_dir="outputs",
-    save_true_coordinates=False,
-    public_drop_cols=["village_name"],
+    public_drop_cols=["village_name"],   # also leave these out of the public file
+    save_true_coordinates=True,          # internal QA copy; never publish
 )
 ```
 

@@ -32,9 +32,15 @@ import numpy as np
 from shapely.geometry import shape
 from pyproj.aoi import AreaOfInterest
 from pyproj.database import query_utm_crs_info
-import boto3
-from botocore import UNSIGNED
-from botocore.config import Config
+try:
+    import boto3
+    from botocore import UNSIGNED
+    from botocore.config import Config
+except ImportError as _e:  # optional since 0.1.0 packaging fix
+    raise ImportError(
+        "spatial_anonymization.legacy.utils needs boto3. Install it with: "
+        "pip install 'spatial-anonymization[legacy]'"
+    ) from _e
 
 from . import point_displacement as pod
 from math import asin, atan2, cos, degrees, radians, sin

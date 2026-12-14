@@ -38,7 +38,8 @@ Displaced points stay in the same admin unit as the true point, so choose the le
 Start from the DHS preset. Decide, and write down why:
 
 - Maximum distances for urban and rural points (DHS: 2 km and 5 km).
-- The share of rural points sent up to 10 km (`rural_extra_proportion`; DHS uses 1%).
+- The share of rural points sent up to 10 km (`rural_extra_proportion`). The preset uses 10%, a
+  deliberate departure from DHS's 1%; pass `0.01` if you must match DHS.
 - Whether to keep points out of water (`enforce_water_constraint=True`).
 - Whether any column besides the coordinates reveals location, such as village names or GPS
   accuracy fields. List them in `public_drop_cols`.
@@ -87,9 +88,9 @@ See [Outputs and privacy](outputs.md) for every file and column.
 
 - Publish **only** `output_data/anonymized_public.csv` (or `.geojson`), after reviewing every
   column in it.
-- Never publish `anonymized.csv`, the `intermediate_data/` files or the DataFrame returned by
-  the function: they contain true coordinates. To avoid writing them at all, use
-  `save_true_coordinates=False`.
+- Never publish the DataFrame returned by the function: it contains true coordinates. By default
+  nothing written to disk contains them; if you passed `save_true_coordinates=True`, never publish
+  `anonymized.csv` or the `intermediate_data/` files either.
 - Share `params.yaml` with your documentation, so users know how the coordinates were displaced
   (but not the seed).
 - Tell data users what the displacement means for analysis: published points can be up to 2, 5 or

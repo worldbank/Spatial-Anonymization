@@ -57,12 +57,12 @@ df_anon = anonymize_survey_coordinates(
 The [Usage Examples](tutorials/usage-examples.ipynb) tutorial walks through the same run and
 reviews the results.
 
-!!! warning "True coordinates stay on your machine, but they are in some outputs"
-    The DataFrame returned by `anonymize_survey_coordinates` still contains the true
-    coordinates, so you can run diagnostics. By default, `output_data/anonymized.csv` and the
-    files in `intermediate_data/` also contain them. **Publish only the `anonymized_public.*`
-    files**, or pass `save_true_coordinates=False` so that nothing written to disk contains true
-    coordinates. See [Outputs and privacy](outputs.md).
+!!! warning "The returned DataFrame still contains the true coordinates"
+    `anonymize_survey_coordinates` returns the true coordinates alongside the displaced ones, so
+    you can run diagnostics. Never publish that DataFrame. By default no file written to disk
+    contains true coordinates; **publish only the `anonymized_public.*` files**. If you pass
+    `save_true_coordinates=True` for QA, keep `anonymized.csv` and `intermediate_data/` private.
+    See [Outputs and privacy](outputs.md).
 
 ## Status
 
