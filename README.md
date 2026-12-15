@@ -26,6 +26,19 @@ paid software.
 population-threshold option is experimental. Donut masking and population-adaptive presets are
 planned.
 
+## Try it in your browser
+
+Run the [interactive demo notebook](notebooks/interactive_demo.ipynb) on synthetic data, with
+nothing to install:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/worldbank/Spatial-Anonymization?quickstart=1)
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/worldbank/Spatial-Anonymization/main?urlpath=lab/tree/notebooks/interactive_demo.ipynb)
+
+- **GitHub Codespaces** runs inside GitHub. You need a free GitHub account; personal accounts
+  include free monthly hours. The environment takes a couple of minutes to build, then the notebook
+  opens. Choose *Run All*. Stop the codespace when you're done.
+- **Binder** needs no account but runs on a free public service that can be slow or busy.
+
 ## How it works
 
 1. **Select a radius** for each point from its urban/rural class (DHS preset: 2 km urban, 5 km

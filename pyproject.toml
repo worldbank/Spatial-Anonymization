@@ -63,7 +63,7 @@ dev = [
 
 [tool.setuptools.package-data]
 # Synthetic sample data used by the tutorials, quickstart and tests.
-"spatial_anonymization.data" = ["sample/*.csv", "sample/*.geojson", "sample/*.md"]
+"spatial_anonymization.data" = ["sample/*.csv", "sample/*.geojson", "sample/*.tif", "sample/*.md"]
 
 [tool.setuptools.dynamic]
 # version = {attr = "spatial-anonymization.__version__"}

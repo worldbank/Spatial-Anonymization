@@ -1,0 +1,3 @@
+# mybinder.org environment for notebooks/interactive_demo.ipynb.
+# The package itself is installed from this repository by binder/postBuild.
+jupyterlab
