@@ -41,7 +41,7 @@ website:
       - text: User guide
         href: methodology.md
       - text: Examples
-        href: demo.md
+        href: tutorials/your-survey-template.ipynb
       - text: API reference
         href: reference/index.qmd
       - text: About
@@ -63,8 +63,8 @@ website:
           contents:
             - text: Installation
               href: installation.md
-            - text: Quickstart
-              href: tutorials/usage-examples.ipynb
+            - text: Quickstart with synthetic data
+              href: tutorials/interactive-demo.ipynb
     - id: user-guide
       title: User guide
       style: docked
@@ -87,11 +87,7 @@ website:
       contents:
         - section: Examples
           contents:
-            - text: Interactive demo (run it yourself)
-              href: tutorials/interactive-demo.ipynb
-            - text: Demo (synthetic survey in Zomba)
-              href: demo.md
-            - text: Template notebook for your survey
+            - text: Full usage example
               href: tutorials/your-survey-template.ipynb
     - id: api
       title: API reference

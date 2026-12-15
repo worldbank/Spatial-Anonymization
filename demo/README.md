@@ -3,7 +3,7 @@
 **Interactive demo:** [`notebooks/interactive_demo.ipynb`](https://github.com/worldbank/Spatial-Anonymization/blob/main/notebooks/interactive_demo.ipynb)
 shows the inputs on an interactive map (urban/rural points over population density and satellite
 imagery), then anonymizes them with a fixed radius and with a population-adaptive radius. Attendees
-can run it themselves in GitHub Codespaces or Binder (badges at the top of the notebook). The maps
+can run it themselves in Binder, Colab or GitHub Codespaces (badges at the top of the notebook). The maps
 need internet for the basemaps; everything else runs offline.
 
 Everything here runs **offline** on the built-in synthetic data (Zomba, Malawi). No real survey

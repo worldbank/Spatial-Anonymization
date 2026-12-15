@@ -59,10 +59,10 @@ conda activate spatial-anon
 
     You should see `0.1.0`.
 
-6. **Run the tutorial.** Download
-   [usage_examples.ipynb](https://github.com/worldbank/Spatial-Anonymization/blob/main/notebooks/usage_examples.ipynb)
+6. **Run the quickstart.** Download
+   [interactive_demo.ipynb](https://github.com/worldbank/Spatial-Anonymization/blob/main/notebooks/interactive_demo.ipynb)
    (or clone the repository), start Jupyter with `jupyter notebook`, open the notebook and run all
-   cells. It uses built-in synthetic data and needs no internet connection.
+   cells. It uses built-in synthetic data; only the map backgrounds need an internet connection.
 
 ## Without git
 
