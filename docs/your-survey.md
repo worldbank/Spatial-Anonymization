@@ -99,5 +99,5 @@ See [Outputs and privacy](outputs.md) for every file and column.
   10 km from the true location, so link them to buffered or area-level geographic data rather than
   to exact point values.
 
-The [template notebook](tutorials/your-survey-template.ipynb) follows these steps; copy it and
+The [Full usage example](tutorials/your-survey-template.ipynb) notebook follows these steps; copy it and
 replace the paths and column names.

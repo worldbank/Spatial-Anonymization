@@ -15,7 +15,7 @@ OLD_TO_NEW = {
     "your-survey": "your-survey.html",
     "references": "references.html",
     "api": "reference/index.html",
-    "tutorials/usage-examples": "tutorials/usage-examples.html",
+    "tutorials/usage-examples": "tutorials/interactive-demo.html",
     "tutorials/your-survey-template": "tutorials/your-survey-template.html",
     "tutorials/downloading-geospatial-inputs": "tutorials/downloading-geospatial-inputs.html",
 }
@@ -40,6 +40,9 @@ for old, new in OLD_TO_NEW.items():
 # Pages that were merged into another page: redirect to the section that replaced them.
 MERGED = {
     "dhs-comparison.html": "methodology.html#comparison-with-the-dhs-procedure",
+    # The old Quickstart notebook and demo-kit page now point to the new Quickstart
+    "tutorials/usage-examples.html": "interactive-demo.html",
+    "demo.html": "tutorials/interactive-demo.html",
 }
 for old, new in MERGED.items():
     (out / old).write_text(

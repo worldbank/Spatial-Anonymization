@@ -80,7 +80,7 @@ log. Here are the two GPS errors, dropped and logged, not silently lost."
 **9:00–10:00 · How to start (back to the QR slide)**
 "If your codespace is ready, scroll to *Try it yourself*: change `rural_extra_proportion` or
 `min_population` and run it again. Otherwise, `pip install` from GitHub and open this notebook from
-the docs site, under Examples. The 'Use it on your own survey' page is a checklist from cleaning GPS
+the docs site, under Getting started → Quickstart with synthetic data. The 'Use it on your own survey' page is a checklist from cleaning GPS
 to release. Status: version 0.1, the DHS method is in production use, the population-adaptive option
 is experimental. Happy to take questions."
 
@@ -93,7 +93,7 @@ is experimental. Happy to take questions."
 | Kernel won't start | Terminal: `python demo/run_demo.py`; then open `demo_outputs/before_after.png`. |
 | Laptop/projector issue | Show `docs/assets/demo/before_after.png` and talk through it. |
 | Running long | Skip the comparison table and the log cell; keep the public-file cell. |
-| Attendee's codespace won't start | Binder badge, or the docs page (Examples → Interactive demo) to browse the saved maps. |
+| Attendee's codespace won't start | Binder badge, or the docs page (Getting started → Quickstart with synthetic data) to browse the saved maps. |
 
 ## Likely questions
 

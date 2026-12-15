@@ -7,7 +7,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = {
-    "demo.md": ROOT / "demo" / "README.md",
     "changelog.md": ROOT / "CHANGES.md",
 }
 for page, source in PAGES.items():
