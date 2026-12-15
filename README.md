@@ -15,7 +15,7 @@ anonymization](https://unstats.un.org/unsd/statcom/52nd-session/documents/BG-3l-
 and extend them. The package adds options such as displacement radii set by local population density
 and a choice of which administrative boundaries points must stay within. It also records diagnostics
 for every run, and new techniques continue to be developed and tested ([how the methods compare with
-DHS](https://worldbank.github.io/Spatial-Anonymization/dhs-comparison.html)).
+DHS](https://worldbank.github.io/Spatial-Anonymization/methodology.html#comparison-with-the-dhs-procedure)).
 One function call displaces every point and saves a public file without the true coordinates, plus a
 record of the settings and checks used. It is free and open source, and needs no ArcGIS or other
 paid software.

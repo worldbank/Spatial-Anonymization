@@ -108,7 +108,7 @@ website:
             - text: About
               href: about.qmd
             - text: Comparison with DHS
-              href: dhs-comparison.md
+              href: methodology.html#comparison-with-the-dhs-procedure
             - text: References
               href: references.md
             - text: Changelog

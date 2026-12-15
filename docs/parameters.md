@@ -25,7 +25,7 @@ DHS preset unless you choose otherwise. The full signature is in the
 | `urban_max_distance` | Maximum displacement for urban points, in metres. | 2000 |
 | `rural_max_distance` | Maximum displacement for rural points, in metres. | 5000 |
 | `rural_extra_max_distance` | Larger maximum for a random subset of rural points, in metres. | 10000 |
-| `rural_extra_proportion` | Share of rural points (0–1) that get the larger maximum. The preset's 10% is a deliberate departure from DHS SAR7's 1%; pass `0.01` to match DHS ([why](methodology.md#differences-from-the-dhs-procedure)). | 0.1 |
+| `rural_extra_proportion` | Share of rural points (0–1) that get the larger maximum. The preset's 10% is a deliberate departure from DHS SAR7's 1%; pass `0.01` to match DHS ([why](methodology.md#comparison-with-the-dhs-procedure)). | 0.1 |
 | `max_distance` | Maximum for points with no urban/rural class, in metres. | 5000 |
 | `config` | A complete `AnonymizationParams` object; overrides all of the above. | `None` |
 
