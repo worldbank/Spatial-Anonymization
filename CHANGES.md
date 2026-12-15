@@ -58,7 +58,7 @@
 
 ### Added
 
-- **Interactive demo notebook** (`notebooks/interactive_demo.ipynb`): interactive maps of the
+- **Interactive demo notebook** (`notebooks/spatial_anonymization_quickstart.ipynb`): interactive maps of the
   synthetic Zomba inputs (urban/rural points over population density and satellite imagery), a
   fixed-radius run and a population-adaptive run with before/after maps, the public file and the
   run log. Runs in the browser through GitHub Codespaces (`.devcontainer/`) or Binder (`binder/`).

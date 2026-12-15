@@ -1,3 +1,3 @@
-# mybinder.org environment for notebooks/interactive_demo.ipynb.
+# mybinder.org environment for notebooks/spatial_anonymization_quickstart.ipynb.
 # The package itself is installed from this repository by binder/postBuild.
 jupyterlab

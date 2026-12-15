@@ -5,7 +5,7 @@
   "postCreateCommand": "pip install --no-cache-dir -e '.[notebook]' jupyterlab ipykernel && python -m ipykernel install --user --name python3",
   "customizations": {
     "codespaces": {
-      "openFiles": ["notebooks/interactive_demo.ipynb"]
+      "openFiles": ["notebooks/spatial_anonymization_quickstart.ipynb"]
     },
     "vscode": {
       "extensions": ["ms-python.python", "ms-toolsai.jupyter"],

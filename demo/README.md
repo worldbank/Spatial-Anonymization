@@ -1,6 +1,6 @@
 # Live demo kit
 
-**Interactive demo:** [`notebooks/interactive_demo.ipynb`](https://github.com/worldbank/Spatial-Anonymization/blob/main/notebooks/interactive_demo.ipynb)
+**Interactive demo:** [`notebooks/spatial_anonymization_quickstart.ipynb`](https://github.com/worldbank/Spatial-Anonymization/blob/main/notebooks/spatial_anonymization_quickstart.ipynb)
 shows the inputs on an interactive map (urban/rural points over population density and satellite
 imagery), then anonymizes them with a fixed radius and with a population-adaptive radius. Attendees
 can run it themselves in Binder, Colab or GitHub Codespaces (badges at the top of the notebook). The maps
