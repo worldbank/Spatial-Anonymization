@@ -64,7 +64,7 @@ website:
             - text: Installation
               href: installation.md
             - text: Quickstart with synthetic data
-              href: tutorials/interactive-demo.ipynb
+              href: tutorials/spatial-anonymization-quickstart.ipynb
     - id: user-guide
       title: User guide
       style: docked

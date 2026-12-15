@@ -1,12 +1,12 @@
 # Demo script — "Enriching Household Surveys with Geographic Insights While Protecting Respondent Privacy"
 
-Slot: 1:00–1:10 (10 min). Notebook: `notebooks/interactive_demo.ipynb`. All data synthetic.
+Slot: 1:00–1:10 (10 min). Notebook: `notebooks/spatial_anonymization_quickstart.ipynb`. All data synthetic.
 Offline fallback: `notebooks/usage_examples.ipynb` (same sample, static maps, no internet needed).
 
 ## Before the session (do this at your desk, online)
 
 - [ ] Fresh environment, install from GitHub `main` exactly as the slide says; open
-      `notebooks/interactive_demo.ipynb` and run *Restart & Run All* once (about 15 s).
+      `notebooks/spatial_anonymization_quickstart.ipynb` and run *Restart & Run All* once (about 15 s).
 - [ ] Open the Codespaces badge from the README yourself and check the notebook runs there, so you
       know what attendees will see.
 - [ ] The interactive maps need internet for the basemaps (satellite, light grey, streets).

@@ -15,7 +15,7 @@ OLD_TO_NEW = {
     "your-survey": "your-survey.html",
     "references": "references.html",
     "api": "reference/index.html",
-    "tutorials/usage-examples": "tutorials/interactive-demo.html",
+    "tutorials/usage-examples": "tutorials/spatial-anonymization-quickstart.html",
     "tutorials/your-survey-template": "tutorials/your-survey-template.html",
     "tutorials/downloading-geospatial-inputs": "tutorials/downloading-geospatial-inputs.html",
 }
@@ -41,8 +41,10 @@ for old, new in OLD_TO_NEW.items():
 MERGED = {
     "dhs-comparison.html": "methodology.html#comparison-with-the-dhs-procedure",
     # The old Quickstart notebook and demo-kit page now point to the new Quickstart
-    "tutorials/usage-examples.html": "interactive-demo.html",
-    "demo.html": "tutorials/interactive-demo.html",
+    "tutorials/usage-examples.html": "spatial-anonymization-quickstart.html",
+    "demo.html": "tutorials/spatial-anonymization-quickstart.html",
+    # The Quickstart notebook was renamed from interactive_demo.ipynb
+    "tutorials/interactive-demo.html": "spatial-anonymization-quickstart.html",
 }
 for old, new in MERGED.items():
     (out / old).write_text(

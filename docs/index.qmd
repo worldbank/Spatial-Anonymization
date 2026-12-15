@@ -29,7 +29,7 @@ It is free and open source, and needs no ArcGIS or other paid software.
 
 ::: {.hero-buttons}
 [Get started →](installation.md){.btn .btn-primary .btn-lg role="button"}
-[Quickstart demo](tutorials/interactive-demo.ipynb){.btn .btn-outline-primary .btn-lg role="button"}
+[Quickstart demo](tutorials/spatial-anonymization-quickstart.ipynb){.btn .btn-outline-primary .btn-lg role="button"}
 [<i class="bi bi-github" aria-hidden="true"></i> GitHub](https://github.com/worldbank/Spatial-Anonymization){.btn .btn-outline-secondary .btn-lg role="button"}
 :::
 
@@ -109,7 +109,7 @@ df_anon = anonymize_survey_coordinates(
 ```
 
 `outputs/anonymization_outputs/output_data/anonymized_public.csv` is the file you would publish.
-The [Quickstart with synthetic data](tutorials/interactive-demo.ipynb) notebook walks through the same run and
+The [Quickstart with synthetic data](tutorials/spatial-anonymization-quickstart.ipynb) notebook walks through the same run and
 reviews the results.
 
 ::: {.callout-warning title="The returned DataFrame still contains the true coordinates"}

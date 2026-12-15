@@ -28,11 +28,11 @@ planned.
 
 ## Try it in your browser
 
-Run the [Quickstart with synthetic data](notebooks/interactive_demo.ipynb) notebook, with nothing
+Run the [Quickstart with synthetic data](notebooks/spatial_anonymization_quickstart.ipynb) notebook, with nothing
 to install:
 
-[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/worldbank/Spatial-Anonymization/main?urlpath=lab/tree/notebooks/interactive_demo.ipynb)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/worldbank/Spatial-Anonymization/blob/main/notebooks/interactive_demo.ipynb)
+[![Launch Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/worldbank/Spatial-Anonymization/main?urlpath=lab/tree/notebooks/spatial_anonymization_quickstart.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/worldbank/Spatial-Anonymization/blob/main/notebooks/spatial_anonymization_quickstart.ipynb)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/worldbank/Spatial-Anonymization?quickstart=1)
 
 - **Binder:** no account needed; may take a few minutes to start.
@@ -40,7 +40,7 @@ to install:
   minute); click "Run anyway" if warned.
 - **Codespaces:** needs a free GitHub account; most reliable when many people start at once.
 
-If none start, explore the maps on [this page of the docs](https://worldbank.github.io/Spatial-Anonymization/tutorials/interactive-demo.html).
+If none start, explore the maps on [this page of the docs](https://worldbank.github.io/Spatial-Anonymization/tutorials/spatial-anonymization-quickstart.html).
 
 ## How it works
 
@@ -107,7 +107,7 @@ and `plot_before_after` (see the tutorial).
 
 | Notebook | What it shows |
 | --- | --- |
-| [Quickstart with synthetic data](notebooks/interactive_demo.ipynb) | The full workflow on synthetic data: interactive maps of the inputs, a fixed-radius and a population-adaptive run, the public file and the run log. |
+| [Quickstart with synthetic data](notebooks/spatial_anonymization_quickstart.ipynb) | The full workflow on synthetic data: interactive maps of the inputs, a fixed-radius and a population-adaptive run, the public file and the run log. |
 | [Full usage example](notebooks/getting_started.ipynb) | Every step for real survey data, as a template (outputs cleared). |
 | [Downloading geospatial inputs](notebooks/downloading_geospatial_inputs.ipynb) | Download admin boundaries, population rasters and water bodies. |
 
